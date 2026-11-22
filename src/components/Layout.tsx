@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useScrollToHash } from '../useScrollToHash'
 import { useTheme } from '../useTheme'
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -10,6 +11,7 @@ export function Layout() {
   const [scrolled, setScrolled] = useState(false)
   const { theme, toggleTheme } = useTheme()
   const location = useLocation()
+  useScrollToHash()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -20,23 +22,6 @@ export function Layout() {
 
   useEffect(() => {
     setMenuOpen(false)
-    const id = location.hash.slice(1)
-
-    if (!id) {
-      window.scrollTo(0, 0)
-      return
-    }
-
-    const frame = window.requestAnimationFrame(() => {
-      const target = document.getElementById(id)
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      } else {
-        window.scrollTo(0, 0)
-      }
-    })
-
-    return () => window.cancelAnimationFrame(frame)
   }, [location.pathname, location.hash])
 
   return (
