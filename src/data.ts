@@ -89,7 +89,7 @@ export const faqs = [
       {
         question: 'How soon can you come?',
         answer:
-          'Often the same week, especially mid-week. We’re here Mon–Fri 8am–6pm, Saturday by appointment. We usually reply within one business day.',
+          'Often the same week, especially mid-week. We’re here Mon–Fri 9am–5pm, Saturday by appointment. We usually reply within one business day.',
       },
       {
         question: 'How often should I book?',

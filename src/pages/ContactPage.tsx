@@ -29,7 +29,7 @@ export function ContactPage() {
                 email.
               </p>
               <p>
-                Mon–Fri 8am–6pm
+                Mon–Fri 9am–5pm
                 <br />
                 Saturday by appointment
                 <br />

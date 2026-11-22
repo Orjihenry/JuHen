@@ -97,9 +97,9 @@ export const petOptions = [
 ] as const
 
 export const timeWindowOptions = [
-  { value: 'morning', label: 'Morning (8am–12pm)' },
+  { value: 'morning', label: 'Morning (9am–12pm)' },
   { value: 'afternoon', label: 'Afternoon (12pm–4pm)' },
-  { value: 'evening', label: 'Evening (4pm–6pm)' },
+  { value: 'evening', label: 'Evening (4pm–5pm)' },
   { value: 'flexible', label: 'Flexible' },
 ] as const
 

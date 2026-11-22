@@ -34,7 +34,7 @@ class QuoteRequestTest extends TestCase
                 'addons' => 'Oven',
                 'additionalInfo' => '',
                 'preferredDate' => 'Sat, Nov 15',
-                'timeWindow' => 'Morning (8am–12pm)',
+                'timeWindow' => 'Morning (9am–12pm)',
             ],
             'quote' => [
                 'lines' => [
