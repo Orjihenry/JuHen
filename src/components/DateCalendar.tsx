@@ -1,4 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
+import {
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+  type Ref,
+} from 'react'
 import { formatVisitDate } from '../estimatePricing'
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -31,12 +38,38 @@ type DateCalendarProps = {
   value: string
   min: string
   onChange: (value: string) => void
+  invalid?: boolean
+  labelledBy?: string
+  describedBy?: string
 }
 
-export function DateCalendar({ value, min, onChange }: DateCalendarProps) {
+export type DateCalendarHandle = {
+  focus: () => void
+}
+
+export function DateCalendar({
+  ref,
+  value,
+  min,
+  onChange,
+  invalid = false,
+  labelledBy,
+  describedBy,
+}: DateCalendarProps & { ref?: Ref<DateCalendarHandle> }) {
+  const rootRef = useRef<HTMLDivElement>(null)
   const selectedMonth = value ? parseMonth(value) : parseMonth(min)
   const [view, setView] = useState(selectedMonth)
   const minMonth = parseMonth(min)
+
+  useImperativeHandle(ref, () => ({
+    focus() {
+      rootRef.current
+        ?.querySelector<HTMLButtonElement>(
+          '.calendar-day:not(:disabled):not(.is-empty)',
+        )
+        ?.focus()
+    },
+  }))
 
   useEffect(() => {
     setView(value ? parseMonth(value) : parseMonth(min))
@@ -59,7 +92,14 @@ export function DateCalendar({ value, min, onChange }: DateCalendarProps) {
     (view.year === minMonth.year && view.month > minMonth.month)
 
   return (
-    <div className="calendar">
+    <div
+      className={invalid ? 'calendar is-invalid' : 'calendar'}
+      ref={rootRef}
+      role="group"
+      aria-labelledby={labelledBy}
+      aria-describedby={describedBy}
+      aria-invalid={invalid || undefined}
+    >
       <div className="calendar-head">
         <button
           className="calendar-nav"

@@ -1185,6 +1185,15 @@ label {
   padding: 16px;
 }
 
+.calendar.is-invalid {
+  border-color: var(--coral);
+}
+
+.calendar.is-invalid .calendar-day:focus {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
 .calendar-head {
   display: flex;
   align-items: center;

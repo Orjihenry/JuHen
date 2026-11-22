@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { services } from '../data'
 import {
   addonOptions,
@@ -20,18 +20,42 @@ import {
 } from '../estimatePricing'
 import { showError, showSuccess } from '../alerts'
 import { submitEstimate } from '../submitEstimate'
-import { DateCalendar, localDateValue } from './DateCalendar'
+import { DateCalendar, localDateValue, type DateCalendarHandle } from './DateCalendar'
 import { PlanSummary } from './PlanSummary'
 import { STEPS } from './estimateSteps'
 
 const today = localDateValue()
 
+function isVisibleField(
+  field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement,
+) {
+  if (field.disabled) {
+    return false
+  }
+
+  if (field.getAttribute('aria-hidden') === 'true') {
+    return false
+  }
+
+  if (field.closest('[aria-hidden="true"], .visually-hidden')) {
+    return false
+  }
+
+  if (field.classList.contains('visually-hidden') || field.tabIndex < 0) {
+    return false
+  }
+
+  return true
+}
+
 export function EstimateForm() {
   const [step, setStep] = useState(0)
   const [sent, setSent] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [dateError, setDateError] = useState('')
   const [honeypot, setHoneypot] = useState('')
   const [values, setValues] = useState<EstimateValues>(emptyEstimateValues)
+  const calendarRef = useRef<DateCalendarHandle>(null)
   const lastStep = STEPS.length - 1
   const current = STEPS[step]
   const quote = quoteEstimate(values)
@@ -74,11 +98,21 @@ export function EstimateForm() {
       return true
     }
 
+    if (step === 1 && !values.preferredDate) {
+      setDateError('Please choose a preferred date.')
+      calendarRef.current?.focus()
+      return false
+    }
+
     const fields = panel.querySelectorAll<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
     >('input, select, textarea')
 
     for (const field of fields) {
+      if (!isVisibleField(field)) {
+        continue
+      }
+
       if (!field.checkValidity()) {
         field.reportValidity()
         return false
@@ -96,6 +130,7 @@ export function EstimateForm() {
     setValues(emptyEstimateValues)
     setSent(false)
     setSubmitting(false)
+    setDateError('')
     setHoneypot('')
     setStep(0)
   }
@@ -354,27 +389,29 @@ export function EstimateForm() {
         >
           <legend className="visually-hidden">Preferred date and time</legend>
           <div className="calendar-field">
-            <p className="calendar-label">Preferred date *</p>
+            <p className="calendar-label" id="preferred-date-label">
+              Preferred date *
+            </p>
             <DateCalendar
+              ref={calendarRef}
               value={values.preferredDate}
               min={today}
-              onChange={(preferredDate) =>
+              invalid={Boolean(dateError)}
+              labelledBy="preferred-date-label"
+              describedBy={dateError ? 'preferred-date-error' : undefined}
+              onChange={(preferredDate) => {
+                setDateError('')
                 setValues((currentValues) => ({
                   ...currentValues,
                   preferredDate,
                 }))
-              }
+              }}
             />
-            <input
-              className="visually-hidden"
-              name="preferredDate"
-              type="text"
-              required
-              value={values.preferredDate}
-              onChange={onFieldChange}
-              tabIndex={-1}
-              aria-hidden="true"
-            />
+            {dateError ? (
+              <p className="form-error" id="preferred-date-error" role="alert">
+                {dateError}
+              </p>
+            ) : null}
           </div>
           <label>
             Time window *
