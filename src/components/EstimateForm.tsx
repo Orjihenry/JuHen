@@ -18,6 +18,7 @@ import {
   toggleAddon,
   type EstimateValues,
 } from '../estimatePricing'
+import { showError, showSuccess } from '../alerts'
 import { submitEstimate } from '../submitEstimate'
 import { DateCalendar, localDateValue } from './DateCalendar'
 import { PlanSummary } from './PlanSummary'
@@ -29,7 +30,6 @@ export function EstimateForm() {
   const [step, setStep] = useState(0)
   const [sent, setSent] = useState(false)
   const [submitting, setSubmitting] = useState(false)
-  const [submitError, setSubmitError] = useState('')
   const [honeypot, setHoneypot] = useState('')
   const [values, setValues] = useState<EstimateValues>(emptyEstimateValues)
   const lastStep = STEPS.length - 1
@@ -96,7 +96,6 @@ export function EstimateForm() {
     setValues(emptyEstimateValues)
     setSent(false)
     setSubmitting(false)
-    setSubmitError('')
     setHoneypot('')
     setStep(0)
   }
@@ -113,21 +112,24 @@ export function EstimateForm() {
     }
 
     if (step < lastStep) {
-      setSubmitError('')
       setStep((currentStep) => currentStep + 1)
       return
     }
 
     setSubmitting(true)
-    setSubmitError('')
     setSent(false)
 
     try {
       await submitEstimate(values, quote, honeypot)
       setSent(true)
+      await showSuccess(
+        'Request sent',
+        'Thanks — we received your estimate request and will follow up shortly.',
+      )
     } catch {
       setSent(false)
-      setSubmitError(
+      await showError(
+        'Request not sent',
         'We could not send your request. Please try again or call us.',
       )
     } finally {
@@ -498,9 +500,6 @@ export function EstimateForm() {
 
         {sent ? (
           <>
-            <p className="success" role="status">
-              Thanks — we received your request and will follow up shortly.
-            </p>
             <div className="form-actions">
               <button className="btn btn-ghost" type="button" onClick={startAnother}>
                 Request another quote
@@ -513,11 +512,6 @@ export function EstimateForm() {
               <span>Estimated total</span>
               <strong>{money(quote.total)}</strong>
             </div>
-            {submitError ? (
-              <p className="form-error" role="alert">
-                {submitError}
-              </p>
-            ) : null}
             <div className="form-actions">
               {step > 0 ? (
                 <button

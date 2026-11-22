@@ -1,16 +1,15 @@
 import { useState, type FormEvent } from 'react'
+import { showError, showSuccess } from '../alerts'
 import { submitContact } from '../submitContact'
 
 export function ContactForm() {
-  const [sent, setSent] = useState(false)
   const [submitting, setSubmitting] = useState(false)
-  const [submitError, setSubmitError] = useState('')
   const [honeypot, setHoneypot] = useState('')
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
-    if (sent || submitting) {
+    if (submitting) {
       return
     }
 
@@ -23,8 +22,6 @@ export function ContactForm() {
     const data = new FormData(form)
 
     setSubmitting(true)
-    setSubmitError('')
-    setSent(false)
 
     try {
       await submitContact({
@@ -35,25 +32,20 @@ export function ContactForm() {
         phone: String(data.get('phone') ?? ''),
         message: String(data.get('message') ?? ''),
       })
-      setSent(true)
       form.reset()
       setHoneypot('')
+      await showSuccess(
+        'Message sent',
+        'Thanks — we received your message and will follow up shortly.',
+      )
     } catch {
-      setSent(false)
-      setSubmitError(
+      await showError(
+        'Message not sent',
         'We could not send your message. Please try again or call us.',
       )
     } finally {
       setSubmitting(false)
     }
-  }
-
-  if (sent) {
-    return (
-      <p className="success" role="status">
-        Thanks — we received your message and will follow up shortly.
-      </p>
-    )
   }
 
   return (
@@ -103,11 +95,6 @@ export function ContactForm() {
           onChange={(event) => setHoneypot(event.target.value)}
         />
       </label>
-      {submitError ? (
-        <p className="form-error" role="alert">
-          {submitError}
-        </p>
-      ) : null}
       <button className="btn btn-primary" type="submit" disabled={submitting}>
         {submitting ? 'Sending…' : 'Send message'}
       </button>
