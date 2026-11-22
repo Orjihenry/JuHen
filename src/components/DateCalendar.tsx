@@ -1,10 +1,10 @@
 import {
+  forwardRef,
   useEffect,
   useImperativeHandle,
   useMemo,
   useRef,
   useState,
-  type Ref,
 } from 'react'
 import { formatVisitDate } from '../estimatePricing'
 
@@ -47,15 +47,11 @@ export type DateCalendarHandle = {
   focus: () => void
 }
 
-export function DateCalendar({
-  ref,
-  value,
-  min,
-  onChange,
-  invalid = false,
-  labelledBy,
-  describedBy,
-}: DateCalendarProps & { ref?: Ref<DateCalendarHandle> }) {
+export const DateCalendar = forwardRef<DateCalendarHandle, DateCalendarProps>(
+  function DateCalendar(
+    { value, min, onChange, invalid = false, labelledBy, describedBy },
+    ref,
+  ) {
   const rootRef = useRef<HTMLDivElement>(null)
   const selectedMonth = value ? parseMonth(value) : parseMonth(min)
   const [view, setView] = useState(selectedMonth)
@@ -157,4 +153,4 @@ export function DateCalendar({
       </p>
     </div>
   )
-}
+})
