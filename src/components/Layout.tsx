@@ -142,6 +142,7 @@ export function Layout() {
             <div>
               <h3>Contact</h3>
               <div className="footer-links">
+                <span>St. John’s, NL</span>
                 <span>Mon–Fri 9am–5pm</span>
                 <span>Saturday by appointment</span>
                 <a href="tel:+15551203480">(555) 120-3480</a>

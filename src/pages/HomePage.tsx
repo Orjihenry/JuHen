@@ -13,9 +13,10 @@ export function HomePage() {
             <p className="eyebrow">Your Trusted Cleaning Team</p>
             <h1>A cleaner home, without adding it to your to-do list.</h1>
             <p className="lede">
-              JuHen Cleaning Services is a locally owned team for houses,
-              condos, and apartments. We bring our own supplies, follow a
-              room-by-room checklist, and treat your space like it is ours.
+              JuHen Cleaning Services is a locally owned team in St. John’s
+              for houses, condos, and apartments. We bring our own supplies,
+              follow a room-by-room checklist, and treat your space like it is
+              ours.
             </p>
             <div className="hero-actions">
               <Link className="btn btn-primary" to="/estimate">
@@ -77,8 +78,8 @@ export function HomePage() {
             <h2>House cleaning built around how you actually live.</h2>
             <p className="lede">
               Residential, move-in/out, offices, commercial, and Airbnb
-              turnovers. Pricing depends on size, frequency, and the condition
-              of the space.
+              turnovers in St. John’s and nearby. Pricing depends on size,
+              frequency, and the condition of the space.
             </p>
           </div>
           <div className="cards">
@@ -116,9 +117,9 @@ export function HomePage() {
             <p className="eyebrow">Why count on us</p>
             <h2>People you recognize, a checklist you can see, and a quote that stays put.</h2>
             <p className="lede">
-              We are a small local team—not a rotating franchise crew. You get
-              the same standard on every visit, and we tell you before anything
-              changes.
+              We are a small St. John’s team—not a rotating franchise crew. You
+              get the same standard on every visit, and we tell you before
+              anything changes.
             </p>
           </div>
           <div className="cards">
@@ -141,8 +142,9 @@ export function HomePage() {
             <p className="eyebrow">Reviews</p>
             <h2>What people say after we leave.</h2>
             <p className="lede">
-              Homes, offices, and turnovers around the city. Same checklist,
-              same faces, a quote that doesn’t move.
+              Homes, offices, and turnovers in St. John’s, Mount Pearl,
+              Paradise, CBS, Torbay, and Portugal Cove–St. Philip’s. Same
+              checklist, same faces, a quote that doesn’t move.
             </p>
           </div>
           <ReviewCarousel />

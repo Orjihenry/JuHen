@@ -1,3 +1,5 @@
+import { serviceAreaCopy } from './serviceArea'
+
 export const services = [
   {
     slug: 'residential',
@@ -83,8 +85,7 @@ export const faqs = [
       },
       {
         question: 'Where do you clean?',
-        answer:
-          'Homes and workplaces around St. John’s, Mount Pearl, Paradise, CBS, Torbay, and Portugal Cove–St. Philip’s—about 25 miles. Outside that, send the form and we’ll say if we can come.',
+        answer: `${serviceAreaCopy} Outside that, send the form and we’ll say if we can come.`,
       },
       {
         question: 'How soon can you come?',

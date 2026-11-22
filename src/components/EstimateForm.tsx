@@ -19,6 +19,11 @@ import {
   type EstimateValues,
 } from '../estimatePricing'
 import { showError, showSuccess } from '../alerts'
+import {
+  isOutsideServiceArea,
+  outsideServiceAreaMessage,
+  serviceCitySuggestions,
+} from '../serviceArea'
 import { submitEstimate } from '../submitEstimate'
 import { DateCalendar, localDateValue, type DateCalendarHandle } from './DateCalendar'
 import { PlanSummary } from './PlanSummary'
@@ -300,7 +305,7 @@ export function EstimateForm() {
           </div>
           <div className="form-row">
             <label>
-              Square footage *
+              Floor area *
               <select
                 name="squareFootage"
                 required
@@ -506,6 +511,7 @@ export function EstimateForm() {
                 type="text"
                 required
                 autoComplete="address-level2"
+                list="service-cities"
                 value={values.city}
                 onChange={onFieldChange}
               />
@@ -522,6 +528,20 @@ export function EstimateForm() {
               />
             </label>
           </div>
+          <datalist id="service-cities">
+            {serviceCitySuggestions.map((city) => (
+              <option value={city} key={city} />
+            ))}
+          </datalist>
+          {isOutsideServiceArea(values.city, values.postalCode) ? (
+            <p className="field-warning" role="status">
+              {outsideServiceAreaMessage}
+            </p>
+          ) : (
+            <p className="field-hint">
+              We serve St. John’s and nearby communities, about 40 km.
+            </p>
+          )}
           <label className="visually-hidden" aria-hidden="true">
             Company website
             <input

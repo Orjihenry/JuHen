@@ -1064,6 +1064,13 @@ label {
   line-height: 1.4;
 }
 
+.field-warning {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--coral);
+  line-height: 1.45;
+}
+
 .addon-field {
   position: relative;
   display: grid;

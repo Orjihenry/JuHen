@@ -10,8 +10,9 @@ export function ContactPage() {
           <p className="eyebrow">Contact</p>
           <h1>We are more than happy to hear from you.</h1>
           <p className="lede">
-            Serving homes and workplaces within 25 miles. Typical reply time is
-            under one business day.
+            Serving St. John’s, Mount Pearl, Paradise, CBS, Torbay, and
+            Portugal Cove–St. Philip’s—about 40 km. Typical reply time is under
+            one business day.
           </p>
         </div>
       </section>
