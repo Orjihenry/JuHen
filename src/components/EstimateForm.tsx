@@ -227,24 +227,23 @@ export function EstimateForm() {
         const nextErrors: Record<string, string> = {}
 
         for (const [key, message] of Object.entries(error.fields)) {
-          nextErrors[formFieldName(key)] = message
+          const name = formFieldName(key)
+          nextErrors[name] = message
+          const field = form.elements.namedItem(name)
+
+          if (
+            field instanceof HTMLInputElement ||
+            field instanceof HTMLSelectElement ||
+            field instanceof HTMLTextAreaElement
+          ) {
+            field.setCustomValidity(message)
+          }
         }
 
         setStep(lastStep)
         setFieldErrors(nextErrors)
         await showError('Please check the form', error.message)
-
-        const firstName = Object.keys(nextErrors)[0]
-        const firstField = firstName
-          ? form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
-              `[name="${firstName}"]`,
-            )
-          : null
-
-        if (firstField) {
-          firstField.setCustomValidity(nextErrors[firstName])
-          firstField.reportValidity()
-        }
+        form.reportValidity()
       } else {
         await showError(
           'Request not sent',
