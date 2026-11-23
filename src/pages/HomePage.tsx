@@ -124,7 +124,7 @@ export function HomePage() {
           </div>
           <div className="cards">
             {reasons.map((reason) => (
-              <article className="card" key={reason.title}>
+              <article className="card reason-card" key={reason.title}>
                 <div className="icon" aria-hidden="true">
                   {reason.icon}
                 </div>

@@ -562,6 +562,16 @@
   padding: 22px;
 }
 
+.reason-card {
+  padding: 28px 26px 32px;
+  min-height: 100%;
+}
+
+.reason-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
 .card-link {
   text-decoration: none;
   color: inherit;

@@ -314,17 +314,17 @@ export const reviews = [
 export const reasons = [
   {
     icon: '◎',
-    title: 'Experienced and friendly staff',
-    copy: 'We are a dedicated team of experienced and friendly staff.',
+    title: 'People you recognize',
+    copy: 'Most visits, you see the same people. If someone new is coming, we name them first—not a surprise at the door.',
   },
   {
     icon: '☰',
-    title: 'Friendly scheduling',
-    copy: 'We are flexible and can work around your schedule. We are also available to work on short notice.',
+    title: 'A checklist you can see',
+    copy: 'Every visit follows a written, room-by-room list you can change. Kitchens, baths, and floors are done the same way each time.',
   },
   {
     icon: '✓',
-    title: 'Personalized service',
-    copy: 'We tailor our services to your needs and preferences. We are flexible and can work around your schedule.',
+    title: 'A quote that stays put',
+    copy: 'Add-ons are optional and priced before we start. The number you approve is the number on the visit—no extras after we leave.',
   },
 ]
