@@ -70,6 +70,7 @@ export function EstimateForm() {
   const [dateError, setDateError] = useState('')
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [honeypot, setHoneypot] = useState('')
+  const [privacyConsent, setPrivacyConsent] = useState(false)
   const [values, setValues] = useState<EstimateValues>(emptyEstimateValues)
   const calendarRef = useRef<DateCalendarHandle>(null)
   const lastStep = STEPS.length - 1
@@ -188,6 +189,7 @@ export function EstimateForm() {
     setDateError('')
     setFieldErrors({})
     setHoneypot('')
+    setPrivacyConsent(false)
     setStep(0)
   }
 
@@ -214,7 +216,7 @@ export function EstimateForm() {
     setFieldErrors({})
 
     try {
-      await submitEstimate(values, quote, honeypot)
+      await submitEstimate(values, quote, honeypot, privacyConsent)
       setSent(true)
       await showSuccess(
         'Request sent',
@@ -638,11 +640,25 @@ export function EstimateForm() {
             </p>
           )}
           <label className="form-consent">
-            <input name="privacyConsent" type="checkbox" required />
+            <input
+              name="privacyConsent"
+              type="checkbox"
+              required
+              checked={privacyConsent}
+              aria-invalid={fieldErrors.privacyConsent ? true : undefined}
+              onChange={(event) => {
+                event.currentTarget.setCustomValidity('')
+                clearFieldError('privacyConsent')
+                setPrivacyConsent(event.currentTarget.checked)
+              }}
+            />
             <span>
               I agree that JuHen can use my name, phone, email, and address to
               reply to this quote request.{' '}
               <Link to="/privacy">Privacy policy</Link>
+              {fieldErrors.privacyConsent ? (
+                <span className="form-error">{fieldErrors.privacyConsent}</span>
+              ) : null}
             </span>
           </label>
           <label className="visually-hidden" aria-hidden="true">

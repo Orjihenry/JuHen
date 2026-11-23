@@ -41,6 +41,7 @@ class StoreContactRequest extends FormRequest
             'email' => ['required', 'email', 'max:200'],
             'phone' => ['required', 'string', 'max:40', 'regex:/^(?=(?:\D*\d){10})/'],
             'message' => ['required', 'string', 'max:2000'],
+            'privacyConsent' => ['accepted'],
         ];
     }
 
@@ -48,6 +49,7 @@ class StoreContactRequest extends FormRequest
     {
         return [
             'phone.regex' => 'Enter a phone number with at least 10 digits.',
+            'privacyConsent.accepted' => 'Please agree so we can use your details to reply.',
         ];
     }
 }

@@ -7,6 +7,7 @@ Phone: {{ $payload['contact']['phone'] }}
 Address: {{ $payload['contact']['address'] }}
 City: {{ $payload['contact']['city'] }}
 Postal code: {{ $payload['contact']['postalCode'] }}
+Privacy consent: Yes
 
 JOB
 Service: {{ $payload['details']['service'] }}

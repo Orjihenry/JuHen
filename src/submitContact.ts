@@ -7,6 +7,7 @@ export type ContactRequestPayload = {
   email: string
   phone: string
   message: string
+  privacyConsent: boolean
 }
 
 export async function submitContact(payload: ContactRequestPayload) {

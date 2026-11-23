@@ -57,6 +57,7 @@ export function ContactForm() {
         email: String(data.get('email') ?? ''),
         phone: String(data.get('phone') ?? ''),
         message: String(data.get('message') ?? ''),
+        privacyConsent: data.get('privacyConsent') === 'on',
       })
       form.reset()
       setHoneypot('')
@@ -186,11 +187,23 @@ export function ContactForm() {
         />
       </label>
       <label className="form-consent">
-        <input name="privacyConsent" type="checkbox" required />
+        <input
+          name="privacyConsent"
+          type="checkbox"
+          required
+          aria-invalid={fieldErrors.privacyConsent ? true : undefined}
+          onChange={(event) => {
+            event.currentTarget.setCustomValidity('')
+            clearFieldError('privacyConsent')
+          }}
+        />
         <span>
           I agree that JuHen can use my name, phone, and email to reply to this
           message.{' '}
           <Link to="/privacy">Privacy policy</Link>
+          {fieldErrors.privacyConsent ? (
+            <span className="form-error">{fieldErrors.privacyConsent}</span>
+          ) : null}
         </span>
       </label>
       <button className="btn btn-primary" type="submit" disabled={submitting}>

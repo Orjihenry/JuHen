@@ -19,6 +19,7 @@ import { errorFromResponse } from './alerts'
 
 export type EstimateRequestPayload = {
   website: string
+  privacyConsent: boolean
   contact: {
     firstName: string
     lastName: string
@@ -50,11 +51,13 @@ function buildPayload(
   values: EstimateValues,
   quote: EstimateQuote,
   honeypot: string,
+  privacyConsent: boolean,
 ): EstimateRequestPayload {
   const workplace = isWorkplaceService(values.service)
 
   return {
     website: honeypot,
+    privacyConsent,
     contact: {
       firstName: values.firstName,
       lastName: values.lastName,
@@ -98,6 +101,7 @@ export async function submitEstimate(
   values: EstimateValues,
   quote: EstimateQuote,
   honeypot = '',
+  privacyConsent = false,
 ) {
   const response = await fetch('/api/estimates', {
     method: 'POST',
@@ -105,7 +109,7 @@ export async function submitEstimate(
       Accept: 'application/json',
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(buildPayload(values, quote, honeypot)),
+    body: JSON.stringify(buildPayload(values, quote, honeypot, privacyConsent)),
   })
 
   const data: unknown = await response.json().catch(() => null)

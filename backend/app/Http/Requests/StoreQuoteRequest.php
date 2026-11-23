@@ -38,6 +38,7 @@ class StoreQuoteRequest extends FormRequest
 
         return [
             'website' => ['nullable', 'string', 'max:200'],
+            'privacyConsent' => ['accepted'],
             'contact.firstName' => ['required', 'string', 'max:80'],
             'contact.lastName' => ['required', 'string', 'max:80'],
             'contact.email' => ['required', 'email', 'max:200'],
@@ -67,6 +68,7 @@ class StoreQuoteRequest extends FormRequest
         return [
             'contact.phone.regex' => 'Enter a phone number with at least 10 digits.',
             'contact.postalCode.regex' => 'Enter a Canadian postal code, like A1A 1A1.',
+            'privacyConsent.accepted' => 'Please agree so we can use your details to reply.',
         ];
     }
 }

@@ -1097,6 +1097,11 @@ label {
   accent-color: var(--teal);
 }
 
+.form-consent .form-error {
+  display: block;
+  margin-top: 6px;
+}
+
 .privacy {
   display: grid;
   gap: 28px;

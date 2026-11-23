@@ -15,6 +15,7 @@ class QuoteRequestTest extends TestCase
     {
         return array_replace_recursive([
             'website' => '',
+            'privacyConsent' => true,
             'contact' => [
                 'firstName' => 'Ada',
                 'lastName' => 'Bartlett',
@@ -90,6 +91,25 @@ class QuoteRequestTest extends TestCase
                 'contact.phone',
                 'contact.postalCode',
             ]);
+
+        Mail::assertNothingSent();
+    }
+
+    public function test_it_rejects_missing_privacy_consent(): void
+    {
+        Mail::fake();
+
+        $this->postJson('/api/estimates', $this->payload([
+            'privacyConsent' => false,
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['privacyConsent']);
+
+        $this->postJson('/api/estimates', $this->payload([
+            'privacyConsent' => null,
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['privacyConsent']);
 
         Mail::assertNothingSent();
     }

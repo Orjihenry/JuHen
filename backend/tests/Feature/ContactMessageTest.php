@@ -20,6 +20,7 @@ class ContactMessageTest extends TestCase
             'email' => 'ada@example.com',
             'phone' => '555-120-3480',
             'message' => 'Can you clean a downtown office next week?',
+            'privacyConsent' => true,
         ], $overrides);
     }
 
@@ -62,6 +63,25 @@ class ContactMessageTest extends TestCase
         ]))
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['email', 'phone', 'message']);
+
+        Mail::assertNothingSent();
+    }
+
+    public function test_it_rejects_missing_privacy_consent(): void
+    {
+        Mail::fake();
+
+        $this->postJson('/api/contact', $this->payload([
+            'privacyConsent' => false,
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['privacyConsent']);
+
+        $this->postJson('/api/contact', $this->payload([
+            'privacyConsent' => null,
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['privacyConsent']);
 
         Mail::assertNothingSent();
     }
