@@ -5,6 +5,20 @@ import { useTheme } from '../useTheme'
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   isActive ? 'active' : undefined
 
+function hashTargetId(hash: string) {
+  const raw = hash.replace(/^#/, '')
+
+  if (!raw) {
+    return ''
+  }
+
+  try {
+    return decodeURIComponent(raw)
+  } catch {
+    return raw
+  }
+}
+
 export function Layout() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -23,7 +37,7 @@ export function Layout() {
   }, [location.pathname, location.hash])
 
   useLayoutEffect(() => {
-    const id = decodeURIComponent(location.hash.replace(/^#/, ''))
+    const id = hashTargetId(location.hash)
 
     if (!id) {
       window.scrollTo(0, 0)
