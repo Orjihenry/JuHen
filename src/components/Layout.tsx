@@ -186,6 +186,7 @@ export function Layout() {
                 <NavLink to="/services">Services</NavLink>
                 <NavLink to="/faq">FAQ</NavLink>
                 <NavLink to="/contact">Contact</NavLink>
+                <NavLink to="/privacy">Privacy</NavLink>
               </nav>
             </div>
             <div>
@@ -206,6 +207,7 @@ export function Layout() {
               © {new Date().getFullYear()} JuHen Cleaning Services. All rights
               reserved.
             </span>
+            <NavLink to="/privacy">Privacy</NavLink>
             <span>Insured · Bonded · Locally owned</span>
           </div>
         </div>

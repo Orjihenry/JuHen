@@ -1,4 +1,5 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import {
   CITY_MESSAGE,
   isOutsideServiceArea,
@@ -637,6 +638,14 @@ export function EstimateForm() {
               We serve St. John’s and nearby communities, about 40 km.
             </p>
           )}
+          <label className="form-consent">
+            <input name="privacyConsent" type="checkbox" required />
+            <span>
+              I agree that JuHen can use my name, phone, email, and address to
+              reply to this quote request.{' '}
+              <Link to="/privacy">Privacy policy</Link>
+            </span>
+          </label>
           <label className="visually-hidden" aria-hidden="true">
             Company website
             <input

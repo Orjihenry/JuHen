@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import {
   ApiValidationError,
   applyPhoneValidity,
@@ -183,6 +184,14 @@ export function ContactForm() {
           value={honeypot}
           onChange={(event) => setHoneypot(event.target.value)}
         />
+      </label>
+      <label className="form-consent">
+        <input name="privacyConsent" type="checkbox" required />
+        <span>
+          I agree that JuHen can use my name, phone, and email to reply to this
+          message.{' '}
+          <Link to="/privacy">Privacy policy</Link>
+        </span>
       </label>
       <button className="btn btn-primary" type="submit" disabled={submitting}>
         {submitting ? 'Sending…' : 'Send message'}
