@@ -15,6 +15,7 @@ import {
   type EstimateQuote,
   type EstimateValues,
 } from './estimatePricing'
+import { errorFromResponse } from './alerts'
 
 export type EstimateRequestPayload = {
   website: string
@@ -107,11 +108,11 @@ export async function submitEstimate(
     body: JSON.stringify(buildPayload(values, quote, honeypot)),
   })
 
-  if (!response.ok) {
-    throw new Error('Could not send quote request')
-  }
-
   const data: unknown = await response.json().catch(() => null)
+
+  if (!response.ok) {
+    throw errorFromResponse(response, data)
+  }
 
   if (
     !data ||

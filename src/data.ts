@@ -1,4 +1,77 @@
-import { serviceAreaCopy } from './serviceArea'
+export const SERVICE_RADIUS_KM = 40
+
+export const serviceCitySuggestions = [
+  'St. John’s',
+  'Mount Pearl',
+  'Paradise',
+  'Conception Bay South',
+  'CBS',
+  'Torbay',
+  'Portugal Cove–St. Philip’s',
+]
+
+export const serviceAreaList =
+  'St. John’s, Mount Pearl, Paradise, Conception Bay South (CBS), Torbay, and Portugal Cove–St. Philip’s'
+
+export const serviceAreaCopy = `Homes and workplaces in ${serviceAreaList}—about ${SERVICE_RADIUS_KM} km.`
+
+export const CITY_MESSAGE =
+  'Enter a city we serve in the St. John’s area, or call us if you’re farther out.'
+
+export const outsideServiceAreaMessage = `We mainly serve ${serviceAreaList} (about ${SERVICE_RADIUS_KM} km). Enter a city in that area, or call us if you’re farther out.`
+
+const CITY_ALIASES = [
+  'st johns',
+  'saint johns',
+  'mount pearl',
+  'paradise',
+  'cbs',
+  'conception bay south',
+  'torbay',
+  'portugal cove',
+  'st philips',
+  'st phillips',
+  'portugal covest philips',
+  'pcsp',
+  'goulds',
+  'kilbride',
+  'logy bay',
+  'outer cove',
+  'middle cove',
+]
+
+function normalizePlace(value: string) {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’`.–—-]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+}
+
+export function isServiceAreaCity(city: string) {
+  const normalized = normalizePlace(city)
+
+  if (!normalized) {
+    return true
+  }
+
+  return CITY_ALIASES.some(
+    (alias) =>
+      alias === normalized ||
+      alias.startsWith(normalized) ||
+      normalized.startsWith(alias),
+  )
+}
+
+export function isOutsideServiceArea(city: string, postalCode: string) {
+  const compact = postalCode.toUpperCase().replace(/\s+/g, '')
+  const postalLooksAway =
+    compact.length >= 3 && /^[A-Z]\d[A-Z]/.test(compact) && !compact.startsWith('A')
+
+  return !isServiceAreaCity(city) || postalLooksAway
+}
 
 export const services = [
   {
@@ -85,7 +158,7 @@ export const faqs = [
       },
       {
         question: 'Where do you clean?',
-        answer: `${serviceAreaCopy} Outside that, send the form and we’ll say if we can come.`,
+        answer: `${serviceAreaCopy} Outside that, call or email and we’ll say if we can come.`,
       },
       {
         question: 'How soon can you come?',

@@ -57,9 +57,11 @@ class ContactMessageTest extends TestCase
 
         $this->postJson('/api/contact', $this->payload([
             'email' => 'not-an-email',
+            'phone' => 'abc',
             'message' => '',
         ]))
-            ->assertUnprocessable();
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['email', 'phone', 'message']);
 
         Mail::assertNothingSent();
     }

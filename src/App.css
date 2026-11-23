@@ -1034,8 +1034,11 @@
 }
 
 .form-error {
+  display: block;
   color: var(--coral);
+  font-size: 0.82rem;
   font-weight: 600;
+  line-height: 1.4;
 }
 
 .visually-hidden {

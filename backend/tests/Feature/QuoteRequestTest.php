@@ -78,9 +78,18 @@ class QuoteRequestTest extends TestCase
         Mail::fake();
 
         $this->postJson('/api/estimates', $this->payload([
-            'contact' => ['email' => 'not-an-email'],
+            'contact' => [
+                'email' => 'not-an-email',
+                'phone' => 'abc',
+                'postalCode' => '123',
+            ],
         ]))
-            ->assertUnprocessable();
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'contact.email',
+                'contact.phone',
+                'contact.postalCode',
+            ]);
 
         Mail::assertNothingSent();
     }

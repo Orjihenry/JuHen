@@ -1,5 +1,12 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { services } from '../data'
+import {
+  CITY_MESSAGE,
+  isOutsideServiceArea,
+  isServiceAreaCity,
+  outsideServiceAreaMessage,
+  serviceCitySuggestions,
+  services,
+} from '../data'
 import {
   addonOptions,
   bathroomOptions,
@@ -18,12 +25,14 @@ import {
   toggleAddon,
   type EstimateValues,
 } from '../estimatePricing'
-import { showError, showSuccess } from '../alerts'
 import {
-  isOutsideServiceArea,
-  outsideServiceAreaMessage,
-  serviceCitySuggestions,
-} from '../serviceArea'
+  ApiValidationError,
+  applyPhoneValidity,
+  applyPostalValidity,
+  formFieldName,
+  showError,
+  showSuccess,
+} from '../alerts'
 import { submitEstimate } from '../submitEstimate'
 import { DateCalendar, localDateValue, type DateCalendarHandle } from './DateCalendar'
 import { PlanSummary } from './PlanSummary'
@@ -58,6 +67,7 @@ export function EstimateForm() {
   const [sent, setSent] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [dateError, setDateError] = useState('')
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [honeypot, setHoneypot] = useState('')
   const [values, setValues] = useState<EstimateValues>(emptyEstimateValues)
   const calendarRef = useRef<DateCalendarHandle>(null)
@@ -66,10 +76,24 @@ export function EstimateForm() {
   const quote = quoteEstimate(values)
   const workplace = isWorkplaceService(values.service)
 
+  function clearFieldError(name: string) {
+    setFieldErrors((current) => {
+      if (!current[name]) {
+        return current
+      }
+
+      const next = { ...current }
+      delete next[name]
+      return next
+    })
+  }
+
   function onFieldChange(
     event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
   ) {
     const { name, value } = event.target
+    event.target.setCustomValidity('')
+    clearFieldError(name)
     setValues((currentValues) => {
       if (name !== 'service') {
         return {
@@ -118,7 +142,32 @@ export function EstimateForm() {
         continue
       }
 
+      if (field instanceof HTMLInputElement) {
+        if (field.name === 'phone') {
+          applyPhoneValidity(field)
+        }
+
+        if (field.name === 'postalCode') {
+          applyPostalValidity(field)
+        }
+
+        if (field.name === 'city') {
+          field.setCustomValidity(
+            field.value.trim() === '' || isServiceAreaCity(field.value)
+              ? ''
+              : CITY_MESSAGE,
+          )
+        }
+      }
+
       if (!field.checkValidity()) {
+        if (field instanceof HTMLInputElement && field.validationMessage) {
+          setFieldErrors((current) => ({
+            ...current,
+            [field.name]: field.validationMessage,
+          }))
+        }
+
         field.reportValidity()
         return false
       }
@@ -136,6 +185,7 @@ export function EstimateForm() {
     setSent(false)
     setSubmitting(false)
     setDateError('')
+    setFieldErrors({})
     setHoneypot('')
     setStep(0)
   }
@@ -147,7 +197,9 @@ export function EstimateForm() {
       return
     }
 
-    if (!fieldsAreValid(event.currentTarget)) {
+    const form = event.currentTarget
+
+    if (!fieldsAreValid(form)) {
       return
     }
 
@@ -158,6 +210,7 @@ export function EstimateForm() {
 
     setSubmitting(true)
     setSent(false)
+    setFieldErrors({})
 
     try {
       await submitEstimate(values, quote, honeypot)
@@ -166,12 +219,37 @@ export function EstimateForm() {
         'Request sent',
         'Thanks — we received your estimate request and will follow up shortly.',
       )
-    } catch {
+    } catch (error) {
       setSent(false)
-      await showError(
-        'Request not sent',
-        'We could not send your request. Please try again or call us.',
-      )
+
+      if (error instanceof ApiValidationError) {
+        const nextErrors: Record<string, string> = {}
+
+        for (const [key, message] of Object.entries(error.fields)) {
+          nextErrors[formFieldName(key)] = message
+        }
+
+        setStep(lastStep)
+        setFieldErrors(nextErrors)
+        await showError('Please check the form', error.message)
+
+        const firstName = Object.keys(nextErrors)[0]
+        const firstField = firstName
+          ? form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+              `[name="${firstName}"]`,
+            )
+          : null
+
+        if (firstField) {
+          firstField.setCustomValidity(nextErrors[firstName])
+          firstField.reportValidity()
+        }
+      } else {
+        await showError(
+          'Request not sent',
+          'We could not send your request. Please try again or call us.',
+        )
+      }
     } finally {
       setSubmitting(false)
     }
@@ -477,8 +555,12 @@ export function EstimateForm() {
                 required
                 autoComplete="email"
                 value={values.email}
+                aria-invalid={fieldErrors.email ? true : undefined}
                 onChange={onFieldChange}
               />
+              {fieldErrors.email ? (
+                <span className="form-error">{fieldErrors.email}</span>
+              ) : null}
             </label>
             <label>
               Phone *
@@ -486,10 +568,15 @@ export function EstimateForm() {
                 name="phone"
                 type="tel"
                 required
+                inputMode="tel"
                 autoComplete="tel"
                 value={values.phone}
+                aria-invalid={fieldErrors.phone ? true : undefined}
                 onChange={onFieldChange}
               />
+              {fieldErrors.phone ? (
+                <span className="form-error">{fieldErrors.phone}</span>
+              ) : null}
             </label>
           </div>
           <label>
@@ -513,8 +600,12 @@ export function EstimateForm() {
                 autoComplete="address-level2"
                 list="service-cities"
                 value={values.city}
+                aria-invalid={fieldErrors.city ? true : undefined}
                 onChange={onFieldChange}
               />
+              {fieldErrors.city ? (
+                <span className="form-error">{fieldErrors.city}</span>
+              ) : null}
             </label>
             <label>
               Postal code *
@@ -524,8 +615,12 @@ export function EstimateForm() {
                 required
                 autoComplete="postal-code"
                 value={values.postalCode}
+                aria-invalid={fieldErrors.postalCode ? true : undefined}
                 onChange={onFieldChange}
               />
+              {fieldErrors.postalCode ? (
+                <span className="form-error">{fieldErrors.postalCode}</span>
+              ) : null}
             </label>
           </div>
           <datalist id="service-cities">

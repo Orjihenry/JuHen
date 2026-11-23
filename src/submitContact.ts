@@ -1,3 +1,5 @@
+import { errorFromResponse } from './alerts'
+
 export type ContactRequestPayload = {
   website: string
   firstName: string
@@ -17,11 +19,11 @@ export async function submitContact(payload: ContactRequestPayload) {
     body: JSON.stringify(payload),
   })
 
-  if (!response.ok) {
-    throw new Error('Could not send message')
-  }
-
   const data: unknown = await response.json().catch(() => null)
+
+  if (!response.ok) {
+    throw errorFromResponse(response, data)
+  }
 
   if (
     !data ||

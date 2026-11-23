@@ -39,8 +39,15 @@ class StoreContactRequest extends FormRequest
             'firstName' => ['required', 'string', 'max:80'],
             'lastName' => ['required', 'string', 'max:80'],
             'email' => ['required', 'email', 'max:200'],
-            'phone' => ['required', 'string', 'max:40'],
+            'phone' => ['required', 'string', 'max:40', 'regex:/^(?=(?:\D*\d){10})/'],
             'message' => ['required', 'string', 'max:2000'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'phone.regex' => 'Enter a phone number with at least 10 digits.',
         ];
     }
 }

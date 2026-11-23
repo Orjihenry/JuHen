@@ -41,10 +41,10 @@ class StoreQuoteRequest extends FormRequest
             'contact.firstName' => ['required', 'string', 'max:80'],
             'contact.lastName' => ['required', 'string', 'max:80'],
             'contact.email' => ['required', 'email', 'max:200'],
-            'contact.phone' => ['required', 'string', 'max:40'],
+            'contact.phone' => ['required', 'string', 'max:40', 'regex:/^(?=(?:\D*\d){10})/'],
             'contact.address' => ['required', 'string', 'max:200'],
             'contact.city' => ['required', 'string', 'max:200'],
-            'contact.postalCode' => ['required', 'string', 'max:20'],
+            'contact.postalCode' => ['required', 'string', 'max:20', 'regex:/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/'],
             'details.service' => ['required', 'string', 'max:200'],
             'details.cleaningType' => ['required', 'string', 'max:200'],
             'details.space' => ['nullable', 'string', 'max:200'],
@@ -59,6 +59,14 @@ class StoreQuoteRequest extends FormRequest
             'quote.lines.*.label' => ['required', 'string', 'max:200'],
             'quote.lines.*.amount' => ['required', 'numeric'],
             'quote.total' => ['required', 'numeric'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'contact.phone.regex' => 'Enter a phone number with at least 10 digits.',
+            'contact.postalCode.regex' => 'Enter a Canadian postal code, like A1A 1A1.',
         ];
     }
 }

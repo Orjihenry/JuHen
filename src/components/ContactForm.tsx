@@ -1,10 +1,29 @@
 import { useState, type FormEvent } from 'react'
-import { showError, showSuccess } from '../alerts'
+import {
+  ApiValidationError,
+  applyPhoneValidity,
+  formFieldName,
+  showError,
+  showSuccess,
+} from '../alerts'
 import { submitContact } from '../submitContact'
 
 export function ContactForm() {
   const [submitting, setSubmitting] = useState(false)
   const [honeypot, setHoneypot] = useState('')
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
+
+  function clearFieldError(name: string) {
+    setFieldErrors((current) => {
+      if (!current[name]) {
+        return current
+      }
+
+      const next = { ...current }
+      delete next[name]
+      return next
+    })
+  }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -14,6 +33,11 @@ export function ContactForm() {
     }
 
     const form = event.currentTarget
+    const phone = form.elements.namedItem('phone')
+
+    if (phone instanceof HTMLInputElement) {
+      applyPhoneValidity(phone)
+    }
 
     if (!form.reportValidity()) {
       return
@@ -22,6 +46,7 @@ export function ContactForm() {
     const data = new FormData(form)
 
     setSubmitting(true)
+    setFieldErrors({})
 
     try {
       await submitContact({
@@ -38,11 +63,32 @@ export function ContactForm() {
         'Message sent',
         'Thanks — we received your message and will follow up shortly.',
       )
-    } catch {
-      await showError(
-        'Message not sent',
-        'We could not send your message. Please try again or call us.',
-      )
+    } catch (error) {
+      if (error instanceof ApiValidationError) {
+        const nextErrors: Record<string, string> = {}
+
+        for (const [key, message] of Object.entries(error.fields)) {
+          const name = formFieldName(key)
+          nextErrors[name] = message
+          const field = form.elements.namedItem(name)
+
+          if (
+            field instanceof HTMLInputElement ||
+            field instanceof HTMLTextAreaElement
+          ) {
+            field.setCustomValidity(message)
+          }
+        }
+
+        setFieldErrors(nextErrors)
+        await showError('Please check the form', error.message)
+        form.reportValidity()
+      } else {
+        await showError(
+          'Message not sent',
+          'We could not send your message. Please try again or call us.',
+        )
+      }
     } finally {
       setSubmitting(false)
     }
@@ -58,7 +104,12 @@ export function ContactForm() {
             type="text"
             required
             autoComplete="given-name"
+            aria-invalid={fieldErrors.firstName ? true : undefined}
+            onInput={() => clearFieldError('firstName')}
           />
+          {fieldErrors.firstName ? (
+            <span className="form-error">{fieldErrors.firstName}</span>
+          ) : null}
         </label>
         <label>
           Last name *
@@ -67,22 +118,60 @@ export function ContactForm() {
             type="text"
             required
             autoComplete="family-name"
+            aria-invalid={fieldErrors.lastName ? true : undefined}
+            onInput={() => clearFieldError('lastName')}
           />
+          {fieldErrors.lastName ? (
+            <span className="form-error">{fieldErrors.lastName}</span>
+          ) : null}
         </label>
       </div>
       <div className="form-row">
         <label>
           Email *
-          <input name="email" type="email" required autoComplete="email" />
+          <input
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            aria-invalid={fieldErrors.email ? true : undefined}
+            onInput={() => clearFieldError('email')}
+          />
+          {fieldErrors.email ? (
+            <span className="form-error">{fieldErrors.email}</span>
+          ) : null}
         </label>
         <label>
           Phone *
-          <input name="phone" type="tel" required autoComplete="tel" />
+          <input
+            name="phone"
+            type="tel"
+            required
+            inputMode="tel"
+            autoComplete="tel"
+            aria-invalid={fieldErrors.phone ? true : undefined}
+            onInput={(event) => {
+              event.currentTarget.setCustomValidity('')
+              clearFieldError('phone')
+            }}
+          />
+          {fieldErrors.phone ? (
+            <span className="form-error">{fieldErrors.phone}</span>
+          ) : null}
         </label>
       </div>
       <label>
         Message *
-        <textarea name="message" required autoComplete="off" />
+        <textarea
+          name="message"
+          required
+          autoComplete="off"
+          aria-invalid={fieldErrors.message ? true : undefined}
+          onInput={() => clearFieldError('message')}
+        />
+        {fieldErrors.message ? (
+          <span className="form-error">{fieldErrors.message}</span>
+        ) : null}
       </label>
       <label className="visually-hidden" aria-hidden="true">
         Company website

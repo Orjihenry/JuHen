@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { useScrollToHash } from '../useScrollToHash'
 import { useTheme } from '../useTheme'
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -11,7 +10,6 @@ export function Layout() {
   const [scrolled, setScrolled] = useState(false)
   const { theme, toggleTheme } = useTheme()
   const location = useLocation()
-  useScrollToHash()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -22,6 +20,57 @@ export function Layout() {
 
   useEffect(() => {
     setMenuOpen(false)
+  }, [location.pathname, location.hash])
+
+  useLayoutEffect(() => {
+    const id = decodeURIComponent(location.hash.replace(/^#/, ''))
+
+    if (!id) {
+      window.scrollTo(0, 0)
+      return
+    }
+
+    const header = document.querySelector<HTMLElement>('header.header')
+    const offset = header ? header.getBoundingClientRect().height + 12 : 108
+
+    const scrollToHash = () => {
+      const target = document.getElementById(id)
+
+      if (!target) {
+        return false
+      }
+
+      window.scrollTo({
+        top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset),
+        left: 0,
+        behavior: 'instant',
+      })
+      return true
+    }
+
+    if (scrollToHash()) {
+      return
+    }
+
+    let cancelled = false
+    let frame = 0
+    let tries = 0
+
+    const retry = () => {
+      if (cancelled || scrollToHash() || tries >= 40) {
+        return
+      }
+
+      tries += 1
+      frame = window.requestAnimationFrame(retry)
+    }
+
+    frame = window.requestAnimationFrame(retry)
+
+    return () => {
+      cancelled = true
+      window.cancelAnimationFrame(frame)
+    }
   }, [location.pathname, location.hash])
 
   return (
