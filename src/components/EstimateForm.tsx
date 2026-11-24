@@ -112,7 +112,7 @@ export function EstimateForm() {
         service: value,
         bedrooms: nextWorkplace ? '' : currentValues.bedrooms,
         officeSpace: nextWorkplace ? currentValues.officeSpace : '',
-        bathrooms: nextWorkplace ? currentValues.bathrooms : '',
+        bathrooms: nextWorkplace ? '' : currentValues.bathrooms,
       }
     })
   }
