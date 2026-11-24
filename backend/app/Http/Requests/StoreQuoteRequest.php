@@ -52,6 +52,7 @@ class StoreQuoteRequest extends FormRequest
             'details.rooms' => ['nullable', 'string', 'max:2000'],
             'details.propertyCondition' => ['nullable', 'string', 'max:200'],
             'details.needsQuote' => ['nullable', 'boolean'],
+            'details.estimatedTime' => ['nullable', 'string', 'max:80'],
             'details.bathrooms' => ['nullable', 'string', 'max:200'],
             'details.squareFootage' => ['nullable', 'string', 'max:200'],
             'details.pets' => ['nullable', 'string', 'max:200'],

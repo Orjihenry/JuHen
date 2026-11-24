@@ -44,6 +44,7 @@ export type EstimateRequestPayload = {
     propertyCondition: string
     rooms: string
     needsQuote: boolean
+    estimatedTime: string
   }
   quote: {
     lines: { label: string; amount: number }[]
@@ -96,6 +97,7 @@ function buildPayload(
       ),
       rooms: roomSummary(values),
       needsQuote: quote.needsQuote,
+      estimatedTime: quote.durationLabel,
     },
     quote: {
       lines: quote.needsQuote

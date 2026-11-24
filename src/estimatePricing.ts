@@ -1,4 +1,5 @@
 import {
+  additionalTasks,
   laborFromStandardMinutes,
   parseBathroomCount,
   parseRoomCount,
@@ -6,6 +7,7 @@ import {
   propertyConditions,
   spaceMinutes,
   typicalHomeRooms,
+  type AdditionalTaskId,
   type PropertyConditionId,
   type SpaceId,
 } from './cleaningRates'
@@ -43,6 +45,7 @@ export type EstimateQuote = {
   lines: QuoteLine[]
   total: number
   needsQuote: boolean
+  durationLabel: string
 }
 
 export const emptyEstimateValues: EstimateValues = {
@@ -171,25 +174,46 @@ export const squareFootageGroups = [
 ] as const
 
 export const addonOptions = [
-  { id: 'home-office', label: 'Home office / study', fee: 20 },
-  { id: 'playroom', label: 'Playroom / nursery', fee: 30 },
-  { id: 'rec-room', label: 'Rec room', fee: 30 },
-  { id: 'mudroom', label: 'Mudroom', fee: 20 },
-  { id: 'pantry', label: 'Pantry', fee: 30 },
-  { id: 'gym', label: 'Home gym', fee: 15 },
-  { id: 'fridge', label: 'Fridge', fee: 35 },
-  { id: 'oven', label: 'Oven', fee: 40 },
-  { id: 'microwave', label: 'Microwave', fee: 15 },
+  { id: 'home-office', label: 'Home office / study', fee: 20, spaceId: 'homeOffice' },
+  { id: 'playroom', label: 'Playroom / nursery', fee: 30, spaceId: 'nursery' },
+  { id: 'rec-room', label: 'Rec room', fee: 30, spaceId: 'recreationRoom' },
+  { id: 'mudroom', label: 'Mudroom', fee: 20, spaceId: 'mudroom' },
+  { id: 'pantry', label: 'Pantry', fee: 30, spaceId: 'pantry' },
+  { id: 'gym', label: 'Home gym', fee: 15, spaceId: 'homeGym' },
+  { id: 'fridge', label: 'Fridge', fee: 35, taskId: 'insideRefrigerator' },
+  { id: 'oven', label: 'Oven', fee: 40, taskId: 'insideOven' },
+  { id: 'microwave', label: 'Microwave', fee: 15, taskId: 'insideMicrowave' },
   { id: 'windows', label: 'Interior windows', fee: 45 },
-  { id: 'cabinets', label: 'Cabinets', fee: 50 },
+  { id: 'cabinets', label: 'Cabinets', fee: 50, taskId: 'kitchenCabinetInteriors' },
   { id: 'laundry', label: 'Laundry / bedding', fee: 30 },
   { id: 'detailing', label: 'Detailing supplies', fee: 25 },
-  { id: 'balcony', label: 'Balcony / patio', fee: 35 },
+  { id: 'balcony', label: 'Balcony / patio', fee: 35, spaceId: 'balconyPatio' },
   { id: 'dusting', label: 'Post-reno dusting', fee: 55 },
   { id: 'green', label: 'Green products', fee: 15 },
-  { id: 'garage-single', label: 'Single garage', fee: 40, group: 'garage' },
-  { id: 'garage-double', label: 'Double garage', fee: 65, group: 'garage' },
-  { id: 'garage-triple', label: 'Triple / large garage', fee: 90, group: 'garage' },
+  {
+    id: 'garage-single',
+    label: 'Single garage',
+    fee: 40,
+    spaceId: 'attachedGarage',
+    count: 1,
+    group: 'garage',
+  },
+  {
+    id: 'garage-double',
+    label: 'Double garage',
+    fee: 65,
+    spaceId: 'attachedGarage',
+    count: 2,
+    group: 'garage',
+  },
+  {
+    id: 'garage-triple',
+    label: 'Triple / large garage',
+    fee: 90,
+    spaceId: 'attachedGarage',
+    count: 3,
+    group: 'garage',
+  },
 ] as const
 
 const garageAddonIds: string[] = addonOptions
@@ -296,6 +320,94 @@ function packageMinutes(
   return total
 }
 
+function minutesColumn(
+  values: EstimateValues,
+): 'standard' | 'deep' | 'moveInOut' {
+  if (values.service === 'move') {
+    return 'moveInOut'
+  }
+
+  if (values.cleaningType === 'deep' || values.cleaningType === 'construction') {
+    return 'deep'
+  }
+
+  return 'standard'
+}
+
+function roomsForTiming(values: EstimateValues) {
+  const rooms = effectiveRooms(values)
+
+  for (const addon of addonOptions) {
+    if (!values.addons.includes(addon.id) || !('spaceId' in addon) || !addon.spaceId) {
+      continue
+    }
+
+    const count = 'count' in addon && typeof addon.count === 'number' ? addon.count : 1
+    rooms[addon.spaceId] += count
+  }
+
+  return rooms
+}
+
+function addonTaskMinutes(values: EstimateValues) {
+  let total = 0
+
+  for (const addon of addonOptions) {
+    if (!values.addons.includes(addon.id) || !('taskId' in addon) || !addon.taskId) {
+      continue
+    }
+
+    total += additionalTasks[addon.taskId as AdditionalTaskId].minutes
+  }
+
+  return total
+}
+
+export function estimateJobMinutes(values: EstimateValues) {
+  if (isWorkplaceService(values.service) || !isAutomaticQuoteService(values.service)) {
+    return 0
+  }
+
+  if (values.propertyCondition === 'extreme' || !isPropertyCondition(values.propertyCondition)) {
+    return 0
+  }
+
+  const multiplier = propertyConditions[values.propertyCondition].multiplier
+
+  if (multiplier === null) {
+    return 0
+  }
+
+  const rooms = roomsForTiming(values)
+  const raw = packageMinutes(rooms, minutesColumn(values)) + addonTaskMinutes(values)
+
+  if (raw <= 0) {
+    return 0
+  }
+
+  return raw * multiplier
+}
+
+export function formatJobTime(minutes: number) {
+  if (minutes <= 0) {
+    return ''
+  }
+
+  const hours = Math.max(0.5, Math.round(minutes / 30) / 2)
+
+  if (hours < 1) {
+    return 'About 30 minutes'
+  }
+
+  if (hours === 1) {
+    return 'About 1 hour'
+  }
+
+  const label = Number.isInteger(hours) ? String(hours) : hours.toFixed(1)
+
+  return `About ${label} hours`
+}
+
 export function roomSummary(values: EstimateValues) {
   if (isWorkplaceService(values.service)) {
     return [
@@ -315,7 +427,7 @@ export function roomSummary(values: EstimateValues) {
 }
 
 function emptyQuote(needsQuote = false): EstimateQuote {
-  return { lines: [], total: 0, needsQuote }
+  return { lines: [], total: 0, needsQuote, durationLabel: '' }
 }
 
 export function quoteEstimate(values: EstimateValues): EstimateQuote {
@@ -439,7 +551,12 @@ export function quoteEstimate(values: EstimateValues): EstimateQuote {
 
   const total = lines.reduce((sum, line) => sum + line.amount, 0)
 
-  return { lines, total, needsQuote: false }
+  return {
+    lines,
+    total,
+    needsQuote: false,
+    durationLabel: formatJobTime(estimateJobMinutes(values)),
+  }
 }
 
 export function planFacts(values: EstimateValues) {

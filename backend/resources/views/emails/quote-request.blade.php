@@ -22,6 +22,7 @@ Add-ons: {{ $payload['details']['addons'] ?? '' }}
 Preferred date: {{ $payload['details']['preferredDate'] ?? '' }}
 Time window: {{ $payload['details']['timeWindow'] ?? '' }}
 Notes: {{ $payload['details']['additionalInfo'] ?? '' }}
+Estimated time: {{ $payload['details']['estimatedTime'] ?? '' }}
 
 QUOTE
 @if (!empty($payload['details']['needsQuote']))

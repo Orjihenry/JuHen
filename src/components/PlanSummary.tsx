@@ -90,6 +90,12 @@ export function PlanSummary({ values, quote, step, sent }: PlanSummaryProps) {
           </p>
         )}
 
+        {quote.durationLabel ? (
+          <div className="plan-duration">
+            <span>Estimated time</span>
+            <strong>{quote.durationLabel}</strong>
+          </div>
+        ) : null}
         <div className="plan-total" aria-live="polite">
           <span>Estimated total</span>
           <strong>
@@ -97,7 +103,7 @@ export function PlanSummary({ values, quote, step, sent }: PlanSummaryProps) {
           </strong>
         </div>
         <p className="plan-note">
-          Estimate only. We’ll confirm the final price before the visit.
+          Estimate only. We’ll confirm the final price and time before the visit.
         </p>
       </div>
     </aside>
