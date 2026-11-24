@@ -2,7 +2,10 @@ import { ContactForm } from '../components/ContactForm'
 import { usePageTitle } from '../usePageTitle'
 
 export function ContactPage() {
-  usePageTitle('Contact | JuHen Cleaning Services')
+  usePageTitle(
+    'Contact | JuHen Cleaning Services',
+    'Email JuHen Cleaning Services in St. John’s. We answer on business days, usually within one business day.',
+  )
   return (
     <main>
       <section className="page-hero">

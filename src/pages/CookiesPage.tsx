@@ -145,8 +145,8 @@ export function CookiesPage() {
               Questions about cookies or similar technologies may be sent to{' '}
               <a href="mailto:hello@juhencleaningservices.ca">
                 hello@juhencleaningservices.ca
-              </a>
-              {/* or <a href="tel:+15551203480">(555) 120-3480</a>*/}.
+              </a>{'.'}
+              {/* Restore when a business line is in place: or <a href="tel:+15551203480">(555) 120-3480</a> */}
             </p>
           </div>
         </div>

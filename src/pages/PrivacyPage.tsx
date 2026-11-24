@@ -251,9 +251,8 @@ export function PrivacyPage() {
               or a privacy concern may be sent to{' '}
               <a href="mailto:hello@juhencleaningservices.ca">
                 hello@juhencleaningservices.ca
-              </a>
-              {/* or <a href="tel:+15551203480">(555) 120-3480</a>*/}. We
-              are based in St. John’s, Newfoundland and Labrador.
+              </a>{'. We are based in St. John’s, Newfoundland and Labrador.'}
+              {/* Restore when a business line is in place: or <a href="tel:+15551203480">(555) 120-3480</a> */}
             </p>
             <p>
               If we cannot resolve your concern, you may contact the Office of

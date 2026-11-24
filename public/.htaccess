@@ -1,8 +1,24 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  RewriteRule ^api/ index.php [L]
+  RewriteRule ^up$ index.php [L]
+
   RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  RewriteRule ^(services|about|contact|faq|privacy|cookies|terms|estimate)/?$ /index.html [L]
 </IfModule>
+
+ErrorDocument 404 /404.html
+
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>

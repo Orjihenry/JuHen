@@ -2,7 +2,10 @@ import { EstimateForm } from '../components/EstimateForm'
 import { usePageTitle } from '../usePageTitle'
 
 export function Estimate() {
-  usePageTitle('Estimate | JuHen Cleaning Services')
+  usePageTitle(
+    'Estimate | JuHen Cleaning Services',
+    'Get a free cleaning estimate in St. John’s and nearby. Pick a preferred date, including weekends, and we’ll confirm before the visit.',
+  )
   return (
     <main>
       <section className="page-hero">

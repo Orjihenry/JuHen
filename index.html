@@ -10,15 +10,84 @@
       name="description"
       content="JuHen Cleaning Services — residential, office, and Airbnb cleaning in St. John’s, Mount Pearl, Paradise, and nearby. Book a free estimate."
     />
+    <link rel="canonical" href="https://juhencleaningservices.ca/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:site_name" content="JuHen Cleaning Services" />
+    <meta
+      property="og:title"
+      content="JuHen Cleaning Services | House Cleaning in St. John’s"
+    />
+    <meta
+      property="og:description"
+      content="JuHen Cleaning Services — residential, office, and Airbnb cleaning in St. John’s, Mount Pearl, Paradise, and nearby. Book a free estimate."
+    />
+    <meta property="og:url" content="https://juhencleaningservices.ca/" />
+    <meta
+      property="og:image"
+      content="https://juhencleaningservices.ca/hero-home.webp"
+    />
+    <meta
+      property="og:image:alt"
+      content="JuHen Cleaning Services in St. John’s, Newfoundland"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="JuHen Cleaning Services | House Cleaning in St. John’s"
+    />
+    <meta
+      name="twitter:description"
+      content="JuHen Cleaning Services — residential, office, and Airbnb cleaning in St. John’s, Mount Pearl, Paradise, and nearby. Book a free estimate."
+    />
+    <meta
+      name="twitter:image"
+      content="https://juhencleaningservices.ca/hero-home.webp"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
       rel="stylesheet"
     />
-    <title>JuHen Cleaning Services | Residential & Commercial</title>
+    <title>JuHen Cleaning Services | House Cleaning in St. John’s</title>
     <script>
       (function () {
+        var titles = {
+          '/': 'JuHen Cleaning Services | House Cleaning in St. John’s',
+          '/services': 'Services | JuHen Cleaning Services',
+          '/about': 'About | JuHen Cleaning Services',
+          '/contact': 'Contact | JuHen Cleaning Services',
+          '/faq': 'FAQ | JuHen Cleaning Services',
+          '/privacy': 'Privacy Policy | JuHen Cleaning Services',
+          '/cookies': 'Cookie Policy | JuHen Cleaning Services',
+          '/terms': 'Terms of Use | JuHen Cleaning Services',
+          '/estimate': 'Estimate | JuHen Cleaning Services',
+        }
+        var path = location.pathname.replace(/\/+$/, '') || '/'
+        if (titles[path]) {
+          document.title = titles[path]
+        } else {
+          document.title = 'Page not found | JuHen Cleaning Services'
+        }
+        var canonical = document.querySelector('link[rel="canonical"]')
+        if (canonical) {
+          canonical.setAttribute(
+            'href',
+            'https://juhencleaningservices.ca' + (path === '/' ? '/' : path),
+          )
+        }
+        var ogTitle = document.querySelector('meta[property="og:title"]')
+        if (ogTitle) {
+          ogTitle.setAttribute('content', document.title)
+        }
+        var ogUrl = document.querySelector('meta[property="og:url"]')
+        if (ogUrl) {
+          ogUrl.setAttribute(
+            'content',
+            'https://juhencleaningservices.ca' + (path === '/' ? '/' : path),
+          )
+        }
         try {
           var stored = localStorage.getItem('juhen-theme')
           var theme =

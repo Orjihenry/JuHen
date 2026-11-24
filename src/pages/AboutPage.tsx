@@ -17,7 +17,10 @@ const values = [
 ]
 
 export function AboutPage() {
-  usePageTitle('About | JuHen Cleaning Services')
+  usePageTitle(
+    'About | JuHen Cleaning Services',
+    'JuHen is a locally owned cleaning team in St. John’s. Same people, a checklist you can see, and a quote that stays put.',
+  )
   return (
     <main>
       <section className="page-hero">

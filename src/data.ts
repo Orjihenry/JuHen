@@ -176,7 +176,12 @@ export const faqs = [
       {
         question: 'How soon can you come?',
         answer:
-          'Often the same week, especially mid-week. We’re here Mon–Fri 9am–5pm, Saturday by appointment. We usually reply within one business day.',
+          'Often the same week, especially mid-week. On the estimate form you can pick a preferred date on a weekday or a weekend. That date is a request until we confirm it with you before the visit.',
+      },
+      {
+        question: 'When will you get back to me?',
+        answer:
+          'We answer phone and email on business days (Mon–Fri 9am–5pm), usually within one business day. Weekend visits can still be booked; we confirm them on a business day.',
       },
       {
         question: 'How often should I book?',

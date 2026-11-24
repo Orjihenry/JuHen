@@ -210,13 +210,11 @@
   align-items: center;
 }
 
-.hero h1,
-.hero .stats strong {
+.hero h1 {
   color: #fff;
 }
 
-.hero .lede,
-.hero .stats span {
+.hero .lede {
   color: #d8e6e2;
 }
 
@@ -247,27 +245,44 @@
   margin-bottom: 28px;
 }
 
+.hero-promises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+
+.hero-promises li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(244, 201, 93, 0.45);
+  background: rgba(16, 34, 31, 0.35);
+  color: #f6f3ec;
+  border-radius: 999px;
+  padding: 7px 13px 7px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hero-promises svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: #f4c95d;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 32px;
-}
-
-.stats {
-  display: flex;
-  gap: 28px;
-}
-
-.stats strong {
-  display: block;
-  font-family: var(--serif);
-  font-size: 1.5rem;
-}
-
-.stats span {
-  color: var(--muted);
-  font-size: 0.9rem;
 }
 
 .hero-card {

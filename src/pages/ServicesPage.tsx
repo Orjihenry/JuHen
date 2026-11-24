@@ -3,7 +3,10 @@ import { services } from '../data'
 import { usePageTitle } from '../usePageTitle'
 
 export function ServicesPage() {
-  usePageTitle('Services | JuHen Cleaning Services')
+  usePageTitle(
+    'Services | JuHen Cleaning Services',
+    'Residential, office, Airbnb, and move-in/out cleaning in St. John’s, Mount Pearl, Paradise, and nearby. See what’s included.',
+  )
   return (
     <main>
       <section className="page-hero">

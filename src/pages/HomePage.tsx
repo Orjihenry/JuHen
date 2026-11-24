@@ -4,7 +4,7 @@ import { reasons, services } from '../data'
 import { usePageTitle } from '../usePageTitle'
 
 export function HomePage() {
-  usePageTitle('JuHen Cleaning Services | Residential House Cleaning')
+  usePageTitle('JuHen Cleaning Services | House Cleaning in St. John’s')
   return (
     <main>
       <section className="hero">
@@ -18,6 +18,26 @@ export function HomePage() {
               follow a room-by-room checklist, and treat your space like it is
               ours.
             </p>
+            <ul className="hero-promises">
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z" />
+                </svg>
+                Locally Owned
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v18M8 7.5h6.2a2.8 2.8 0 0 1 0 5.6H8.8a2.8 2.8 0 0 0 0 5.6H16" />
+                </svg>
+                Affordable &amp; Transparent Pricing
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 7 10.2 17 4 11.2" />
+                </svg>
+                Satisfaction Guaranteed
+              </li>
+            </ul>
             <div className="hero-actions">
               <Link className="btn btn-primary" to="/estimate">
                 Request a quote
@@ -25,20 +45,6 @@ export function HomePage() {
               <Link className="btn btn-ghost" to="/services">
                 View services
               </Link>
-            </div>
-            <div className="stats">
-              <div>
-                <strong>12+</strong>
-                <span>years in homes</span>
-              </div>
-              <div>
-                <strong>4.9</strong>
-                <span>average rating</span>
-              </div>
-              <div>
-                <strong>Insured</strong>
-                <span>bonded team</span>
-              </div>
             </div>
           </div>
           <aside className="hero-card">
