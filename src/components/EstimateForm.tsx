@@ -2,9 +2,11 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import {
   CITY_MESSAGE,
+  isAwayPostalCode,
   isOutsideServiceArea,
   isServiceAreaCity,
   outsideServiceAreaMessage,
+  POSTAL_AREA_MESSAGE,
   serviceCitySuggestions,
   services,
 } from '../data'
@@ -131,10 +133,14 @@ export function EstimateForm() {
       return true
     }
 
-    if (step === 1 && !values.preferredDate) {
-      setDateError('Please choose a preferred date.')
-      calendarRef.current?.focus()
-      return false
+    if (step === 1) {
+      if (!values.preferredDate) {
+        setDateError('Please choose a preferred date.')
+        calendarRef.current?.focus()
+        return false
+      }
+
+      setDateError('')
     }
 
     const fields = panel.querySelectorAll<
@@ -153,6 +159,14 @@ export function EstimateForm() {
 
         if (field.name === 'postalCode') {
           applyPostalValidity(field)
+
+          if (
+            field.value.trim() !== '' &&
+            !field.validationMessage &&
+            isAwayPostalCode(field.value)
+          ) {
+            field.setCustomValidity(POSTAL_AREA_MESSAGE)
+          }
         }
 
         if (field.name === 'city') {
@@ -181,6 +195,7 @@ export function EstimateForm() {
   }
 
   function goBack() {
+    setDateError('')
     setStep((currentStep) => Math.max(0, currentStep - 1))
   }
 

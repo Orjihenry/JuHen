@@ -18,6 +18,9 @@ export const serviceAreaCopy = `Homes and workplaces in ${serviceAreaList}—abo
 export const CITY_MESSAGE =
   'Enter a city we serve in the St. John’s area, or call us if you’re farther out.'
 
+export const POSTAL_AREA_MESSAGE =
+  'We serve Newfoundland postal codes (starting with A). Call us if you’re farther out.'
+
 export const outsideServiceAreaMessage = `We mainly serve ${serviceAreaList} (about ${SERVICE_RADIUS_KM} km). Enter a city in that area, or call us if you’re farther out.`
 
 const CITY_ALIASES = [
@@ -65,10 +68,16 @@ export function isServiceAreaCity(city: string) {
   )
 }
 
-export function isOutsideServiceArea(city: string, postalCode: string) {
+export function isAwayPostalCode(postalCode: string) {
   const compact = postalCode.toUpperCase().replace(/\s+/g, '')
-  const postalLooksAway =
+
+  return (
     compact.length >= 3 && /^[A-Z]\d[A-Z]/.test(compact) && !compact.startsWith('A')
+  )
+}
+
+export function isOutsideServiceArea(city: string, postalCode: string) {
+  const postalLooksAway = isAwayPostalCode(postalCode)
 
   if (!normalizePlace(city) && !postalLooksAway) {
     return false
