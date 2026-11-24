@@ -39,7 +39,7 @@ class StoreContactRequest extends FormRequest
             'firstName' => ['required', 'string', 'max:80'],
             'lastName' => ['required', 'string', 'max:80'],
             'email' => ['required', 'email', 'max:200'],
-            'phone' => ['required', 'string', 'max:40', 'regex:/^(?=(?:\D*\d){10})/'],
+            'phone' => ['required', 'string', 'max:40', 'regex:/^(?:\+?1[\s.\-]*)?(?:\(\d{3}\)|\d{3})[\s.\-]*\d{3}[\s.\-]*\d{4}$/'],
             'message' => ['required', 'string', 'max:2000'],
             'privacyConsent' => ['accepted'],
         ];
@@ -48,7 +48,7 @@ class StoreContactRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'phone.regex' => 'Enter a phone number with at least 10 digits.',
+            'phone.regex' => 'Enter a 10-digit phone number, like 709-555-1234.',
             'privacyConsent.accepted' => 'Please agree so we can use your details to reply.',
         ];
     }

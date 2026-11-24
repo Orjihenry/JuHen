@@ -95,6 +95,21 @@ class QuoteRequestTest extends TestCase
         Mail::assertNothingSent();
     }
 
+    public function test_it_rejects_phones_that_are_not_a_complete_number(): void
+    {
+        Mail::fake();
+
+        $this->postJson('/api/estimates', $this->payload([
+            'contact' => [
+                'phone' => 'abc12345678901234567890',
+            ],
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['contact.phone']);
+
+        Mail::assertNothingSent();
+    }
+
     public function test_it_rejects_missing_privacy_consent(): void
     {
         Mail::fake();

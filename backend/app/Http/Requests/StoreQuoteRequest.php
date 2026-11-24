@@ -42,7 +42,7 @@ class StoreQuoteRequest extends FormRequest
             'contact.firstName' => ['required', 'string', 'max:80'],
             'contact.lastName' => ['required', 'string', 'max:80'],
             'contact.email' => ['required', 'email', 'max:200'],
-            'contact.phone' => ['required', 'string', 'max:40', 'regex:/^(?=(?:\D*\d){10})/'],
+            'contact.phone' => ['required', 'string', 'max:40', 'regex:/^(?:\+?1[\s.\-]*)?(?:\(\d{3}\)|\d{3})[\s.\-]*\d{3}[\s.\-]*\d{4}$/'],
             'contact.address' => ['required', 'string', 'max:200'],
             'contact.city' => ['required', 'string', 'max:200'],
             'contact.postalCode' => ['required', 'string', 'max:20', 'regex:/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/'],
@@ -70,7 +70,7 @@ class StoreQuoteRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'contact.phone.regex' => 'Enter a phone number with at least 10 digits.',
+            'contact.phone.regex' => 'Enter a 10-digit phone number, like 709-555-1234.',
             'contact.postalCode.regex' => 'Enter a Canadian postal code, like A1A 1A1.',
             'privacyConsent.accepted' => 'Please agree so we can use your details to reply.',
         ];

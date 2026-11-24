@@ -67,6 +67,31 @@ class ContactMessageTest extends TestCase
         Mail::assertNothingSent();
     }
 
+    public function test_it_rejects_phones_that_are_not_a_complete_number(): void
+    {
+        Mail::fake();
+
+        $this->postJson('/api/contact', $this->payload([
+            'phone' => 'abc12345678901234567890',
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['phone']);
+
+        Mail::assertNothingSent();
+    }
+
+    public function test_it_accepts_formatted_north_american_phones(): void
+    {
+        Mail::fake();
+
+        $this->postJson('/api/contact', $this->payload([
+            'phone' => '+1 (709) 726-1222',
+        ]))
+            ->assertOk();
+
+        Mail::assertSent(ContactMessageMail::class);
+    }
+
     public function test_it_rejects_missing_privacy_consent(): void
     {
         Mail::fake();

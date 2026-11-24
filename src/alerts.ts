@@ -72,15 +72,15 @@ export function errorFromResponse(response: Response, data: unknown) {
   return new ApiValidationError(Object.values(fields).join(' ') || fallback, fields)
 }
 
-export function applyPhoneValidity(field: HTMLInputElement) {
-  const digits = field.value.replace(/\D/g, '')
-  const local =
-    digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits
+/** North American number: 10 digits, optional leading 1/+1, separators allowed. */
+export const PHONE_PATTERN =
+  /^(?:\+?1[\s.-]*)?(?:\(\d{3}\)|\d{3})[\s.-]*\d{3}[\s.-]*\d{4}$/
 
+export function applyPhoneValidity(field: HTMLInputElement) {
   field.setCustomValidity(
-    field.value.trim() === '' || local.length >= 10
+    field.value.trim() === '' || PHONE_PATTERN.test(field.value.trim())
       ? ''
-      : 'Enter a phone number with at least 10 digits.',
+      : 'Enter a 10-digit phone number, like 709-555-1234.',
   )
 }
 
