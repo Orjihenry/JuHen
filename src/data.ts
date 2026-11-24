@@ -54,7 +54,7 @@ export function isServiceAreaCity(city: string) {
   const normalized = normalizePlace(city)
 
   if (!normalized) {
-    return true
+    return false
   }
 
   return CITY_ALIASES.some(
@@ -69,6 +69,10 @@ export function isOutsideServiceArea(city: string, postalCode: string) {
   const compact = postalCode.toUpperCase().replace(/\s+/g, '')
   const postalLooksAway =
     compact.length >= 3 && /^[A-Z]\d[A-Z]/.test(compact) && !compact.startsWith('A')
+
+  if (!normalizePlace(city) && !postalLooksAway) {
+    return false
+  }
 
   return !isServiceAreaCity(city) || postalLooksAway
 }
