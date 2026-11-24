@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { ReviewCarousel } from '../components/ReviewCarousel'
 import { reasons, services } from '../data'
 import { usePageTitle } from '../usePageTitle'
 
@@ -142,6 +141,7 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Restore when reviews are ready to show.
       <section className="section review-section">
         <div className="wrap">
           <div className="section-head">
@@ -156,6 +156,7 @@ export function HomePage() {
           <ReviewCarousel />
         </div>
       </section>
+      */}
     </main>
   )
 }
