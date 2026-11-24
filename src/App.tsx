@@ -5,8 +5,10 @@ import { ContactPage } from './pages/ContactPage'
 import { Estimate } from './pages/Estimate'
 import { FaqPage } from './pages/FaqPage'
 import { HomePage } from './pages/HomePage'
+import { CookiesPage } from './pages/CookiesPage'
 import { PrivacyPage } from './pages/PrivacyPage'
 import { ServicesPage } from './pages/ServicesPage'
+import { TermsPage } from './pages/TermsPage'
 import './App.css'
 
 function App() {
@@ -20,6 +22,8 @@ function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/cookies" element={<CookiesPage />} />
+          <Route path="/terms" element={<TermsPage />} />
           <Route path="/estimate" element={<Estimate />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

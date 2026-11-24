@@ -227,14 +227,15 @@ export function Layout() {
             </div>
           </div>
           <div className="legal">
-            <span>
+            <span className="legal-copy">
               © {new Date().getFullYear()} JuHen Cleaning Services. All rights
               reserved.
             </span>
-            <span>
+            <nav className="legal-links" aria-label="Legal">
               <NavLink to="/privacy">Privacy Policy</NavLink>
-              <NavLink to="/terms">Cookie Policy</NavLink>
-            </span>
+              <NavLink to="/cookies">Cookie Policy</NavLink>
+              <NavLink to="/terms">Terms of Use</NavLink>
+            </nav>
           </div>
         </div>
       </footer>
