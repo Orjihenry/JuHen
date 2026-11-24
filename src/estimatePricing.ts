@@ -1,3 +1,14 @@
+import {
+  laborFromStandardMinutes,
+  parseBathroomCount,
+  parseRoomCount,
+  propertyConditionOptions,
+  propertyConditions,
+  spaceMinutes,
+  typicalHomeRooms,
+  type PropertyConditionId,
+  type SpaceId,
+} from './cleaningRates'
 import { services } from './data'
 
 export type EstimateValues = {
@@ -6,6 +17,7 @@ export type EstimateValues = {
   bedrooms: string
   officeSpace: string
   bathrooms: string
+  propertyCondition: string
   squareFootage: string
   pets: string
   addons: string[]
@@ -30,6 +42,7 @@ export type QuoteLine = {
 export type EstimateQuote = {
   lines: QuoteLine[]
   total: number
+  needsQuote: boolean
 }
 
 export const emptyEstimateValues: EstimateValues = {
@@ -38,6 +51,7 @@ export const emptyEstimateValues: EstimateValues = {
   bedrooms: '',
   officeSpace: '',
   bathrooms: '',
+  propertyCondition: 'average',
   squareFootage: '',
   pets: '',
   addons: [],
@@ -76,8 +90,11 @@ export const officeSpaceOptions = [
 
 export const bathroomOptions = [
   { value: '1', label: '1 bathroom' },
+  { value: '1.5', label: '1.5 bathrooms' },
   { value: '2', label: '2 bathrooms' },
+  { value: '2.5', label: '2.5 bathrooms' },
   { value: '3', label: '3 bathrooms' },
+  { value: '3.5', label: '3.5 bathrooms' },
   { value: '4', label: '4+ bathrooms' },
 ] as const
 
@@ -154,6 +171,12 @@ export const squareFootageGroups = [
 ] as const
 
 export const addonOptions = [
+  { id: 'home-office', label: 'Home office / study', fee: 20 },
+  { id: 'playroom', label: 'Playroom / nursery', fee: 30 },
+  { id: 'rec-room', label: 'Rec room', fee: 30 },
+  { id: 'mudroom', label: 'Mudroom', fee: 20 },
+  { id: 'pantry', label: 'Pantry', fee: 30 },
+  { id: 'gym', label: 'Home gym', fee: 15 },
   { id: 'fridge', label: 'Fridge', fee: 35 },
   { id: 'oven', label: 'Oven', fee: 40 },
   { id: 'microwave', label: 'Microwave', fee: 15 },
@@ -187,22 +210,12 @@ export function toggleAddon(selected: string[], id: string) {
   return [...next, id]
 }
 
-const bedroomBase: Record<string, number> = {
-  '1': 120,
-  '2': 155,
-  '3': 190,
-  '4': 230,
-}
-
-const officeSpaceBase: Record<string, number> = {
-  '1-2': 130,
-  '3-5': 175,
-  '6-10': 230,
-  '11+': 290,
-}
-
 export function isWorkplaceService(service: string) {
   return service === 'office' || service === 'commercial'
+}
+
+export function isAutomaticQuoteService(service: string) {
+  return service === 'residential' || service === 'airbnb' || service === 'move'
 }
 
 const cleaningTypeRate: Record<string, number> = {
@@ -258,47 +271,101 @@ export function formatVisitDate(value: string) {
   })
 }
 
+function isPropertyCondition(value: string): value is PropertyConditionId {
+  return value in propertyConditions
+}
+
+export function effectiveRooms(values: EstimateValues): Record<SpaceId, number> {
+  return typicalHomeRooms(
+    parseRoomCount(values.bedrooms),
+    parseBathroomCount(values.bathrooms),
+    values.squareFootage,
+  )
+}
+
+function packageMinutes(
+  rooms: Record<SpaceId, number>,
+  column: 'standard' | 'deep' | 'moveInOut',
+) {
+  let total = 0
+
+  for (const id of Object.keys(spaceMinutes) as SpaceId[]) {
+    total += rooms[id] * spaceMinutes[id][column]
+  }
+
+  return total
+}
+
+export function roomSummary(values: EstimateValues) {
+  if (isWorkplaceService(values.service)) {
+    return [
+      labelFor(officeSpaceOptions, values.officeSpace),
+      labelFor(restroomOptions, values.bathrooms),
+    ]
+      .filter(Boolean)
+      .join(', ')
+  }
+
+  return [
+    labelFor(bedroomOptions, values.bedrooms),
+    labelFor(bathroomOptions, values.bathrooms),
+  ]
+    .filter(Boolean)
+    .join(', ')
+}
+
+function emptyQuote(needsQuote = false): EstimateQuote {
+  return { lines: [], total: 0, needsQuote }
+}
+
 export function quoteEstimate(values: EstimateValues): EstimateQuote {
-  const lines: QuoteLine[] = []
-  const workplace = isWorkplaceService(values.service)
-  const bathroomCount = Number(values.bathrooms)
-  const base = workplace
-    ? officeSpaceBase[values.officeSpace]
-    : bedroomBase[values.bedrooms]
-  const baseLabel = workplace
-    ? `${labelFor(officeSpaceOptions, values.officeSpace)} visit`
-    : `${labelFor(bedroomOptions, values.bedrooms)} visit`
+  if (isWorkplaceService(values.service)) {
+    return emptyQuote(Boolean(values.service))
+  }
 
-  if (base) {
-    lines.push({
+  if (!isAutomaticQuoteService(values.service)) {
+    return emptyQuote()
+  }
+
+  if (values.propertyCondition === 'extreme') {
+    return emptyQuote(true)
+  }
+
+  if (!isPropertyCondition(values.propertyCondition)) {
+    return emptyQuote()
+  }
+
+  const multiplier = propertyConditions[values.propertyCondition].multiplier
+
+  if (multiplier === null) {
+    return emptyQuote(true)
+  }
+
+  const rooms = effectiveRooms(values)
+  const standardMinutes = packageMinutes(rooms, 'standard')
+
+  if (standardMinutes <= 0) {
+    return emptyQuote()
+  }
+
+  const labor = laborFromStandardMinutes(standardMinutes * multiplier)
+  const lines: QuoteLine[] = [
+    {
       id: 'base',
-      label: baseLabel,
-      amount: base,
-    })
-  }
+      label: 'Cleaning visit',
+      amount: labor,
+    },
+  ]
 
-  if (base && bathroomCount > 1) {
-    const extraBaths = bathroomCount - 1
-    const bathNoun = workplace ? 'restroom' : 'bathroom'
-    lines.push({
-      id: 'baths',
-      label:
-        extraBaths === 1
-          ? `Additional ${bathNoun}`
-          : `Additional ${bathNoun}s (${extraBaths})`,
-      amount: extraBaths * 30,
-    })
-  }
-
-  if (base && values.cleaningType && cleaningTypeRate[values.cleaningType]) {
+  if (values.cleaningType && cleaningTypeRate[values.cleaningType]) {
     lines.push({
       id: 'cleaning-type',
       label: labelFor(cleaningTypeOptions, values.cleaningType),
-      amount: Math.round(base * cleaningTypeRate[values.cleaningType]),
+      amount: Math.round(labor * cleaningTypeRate[values.cleaningType]),
     })
   }
 
-  if (base && serviceExtra[values.service]) {
+  if (serviceExtra[values.service]) {
     lines.push({
       id: 'service',
       label: serviceTitle(values.service),
@@ -310,7 +377,7 @@ export function quoteEstimate(values: EstimateValues): EstimateQuote {
     (option) => option.value === values.squareFootage,
   )
 
-  if (base && sizeOption?.fee) {
+  if (sizeOption?.fee) {
     lines.push({
       id: 'size',
       label: `Floor area (${sizeOption.label})`,
@@ -318,7 +385,7 @@ export function quoteEstimate(values: EstimateValues): EstimateQuote {
     })
   }
 
-  if (base && petFee[values.pets]) {
+  if (petFee[values.pets]) {
     lines.push({
       id: 'pets',
       label: 'Pet-friendly visit',
@@ -326,7 +393,7 @@ export function quoteEstimate(values: EstimateValues): EstimateQuote {
     })
   }
 
-  if (base && values.timeWindow === 'evening') {
+  if (values.timeWindow === 'evening') {
     lines.push({
       id: 'evening',
       label: 'Evening window',
@@ -334,25 +401,35 @@ export function quoteEstimate(values: EstimateValues): EstimateQuote {
     })
   }
 
-  const selectedAddons = addonOptions.filter((addon) =>
-    values.addons.includes(addon.id),
-  )
-  const addonTotal = selectedAddons.reduce((sum, addon) => sum + addon.fee, 0)
+  const dollarAddons = addonOptions.filter((addon) => {
+    if (!values.addons.includes(addon.id) || !('fee' in addon)) {
+      return false
+    }
 
-  if (base && addonTotal > 0) {
+    return typeof addon.fee === 'number'
+  })
+  const addonTotal = dollarAddons.reduce((sum, addon) => {
+    if (!('fee' in addon) || typeof addon.fee !== 'number') {
+      return sum
+    }
+
+    return sum + addon.fee
+  }, 0)
+
+  if (addonTotal > 0) {
     lines.push({
       id: 'addons',
       label:
-        selectedAddons.length === 1
-          ? selectedAddons[0].label
-          : `Add-ons (${selectedAddons.length})`,
+        dollarAddons.length === 1
+          ? dollarAddons[0].label
+          : `Add-ons (${dollarAddons.length})`,
       amount: addonTotal,
     })
   }
 
   const subtotal = lines.reduce((sum, line) => sum + line.amount, 0)
 
-  if (base && values.cleaningType === 'biweekly' && subtotal > 0) {
+  if (values.cleaningType === 'biweekly' && subtotal > 0) {
     lines.push({
       id: 'biweekly',
       label: 'Bi-weekly plan',
@@ -362,7 +439,7 @@ export function quoteEstimate(values: EstimateValues): EstimateQuote {
 
   const total = lines.reduce((sum, line) => sum + line.amount, 0)
 
-  return { lines, total }
+  return { lines, total, needsQuote: false }
 }
 
 export function planFacts(values: EstimateValues) {
@@ -372,8 +449,9 @@ export function planFacts(values: EstimateValues) {
     labelFor(cleaningTypeOptions, values.cleaningType),
     workplace
       ? labelFor(officeSpaceOptions, values.officeSpace)
-      : labelFor(bedroomOptions, values.bedrooms),
-    labelFor(workplace ? restroomOptions : bathroomOptions, values.bathrooms),
+      : roomSummary(values),
+    workplace ? labelFor(restroomOptions, values.bathrooms) : '',
+    labelFor(propertyConditionOptions, values.propertyCondition),
     labelFor(squareFootageOptions, values.squareFootage),
     labelFor(petOptions, values.pets),
   ]

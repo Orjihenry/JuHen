@@ -4,7 +4,7 @@ export const STEPS = [
     title: 'Details',
     shortTitle: 'Details',
     heading: 'Job details',
-    copy: 'Tell us about the space and the kind of clean you need.',
+    copy: 'A few details about the home and the clean you need.',
   },
   {
     id: 'schedule',

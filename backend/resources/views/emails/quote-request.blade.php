@@ -13,7 +13,9 @@ JOB
 Service: {{ $payload['details']['service'] }}
 Type: {{ $payload['details']['cleaningType'] }}
 Space: {{ $payload['details']['space'] ?? '' }}
+Rooms: {{ $payload['details']['rooms'] ?? '' }}
 Bathrooms: {{ $payload['details']['bathrooms'] ?? '' }}
+Condition: {{ $payload['details']['propertyCondition'] ?? '' }}
 Square footage: {{ $payload['details']['squareFootage'] ?? '' }}
 Pets: {{ $payload['details']['pets'] ?? '' }}
 Add-ons: {{ $payload['details']['addons'] ?? '' }}
@@ -22,11 +24,18 @@ Time window: {{ $payload['details']['timeWindow'] ?? '' }}
 Notes: {{ $payload['details']['additionalInfo'] ?? '' }}
 
 QUOTE
+@if (!empty($payload['details']['needsQuote']))
+Custom quote needed. Do not treat an automatic total as the price.
+@endif
 @forelse ($payload['quote']['lines'] ?? [] as $line)
 {{ $line['label'] }}: ${{ number_format((float) $line['amount'], 2) }} CAD
 @empty
 No priced lines yet
 @endforelse
+@if (!empty($payload['details']['needsQuote']))
+Estimated total: custom quote
+@else
 Estimated total: ${{ number_format((float) ($payload['quote']['total'] ?? 0), 2) }} CAD
+@endif
 
 Confirm this price with the client before the visit.

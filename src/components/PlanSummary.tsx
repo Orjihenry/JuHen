@@ -16,6 +16,7 @@ type PlanSummaryProps = {
 export function PlanSummary({ values, quote, step, sent }: PlanSummaryProps) {
   const facts = planFacts(values)
   const hasQuote = quote.lines.length > 0
+  const needsQuote = quote.needsQuote
 
   return (
     <aside className="quote-block plan-summary">
@@ -66,7 +67,12 @@ export function PlanSummary({ values, quote, step, sent }: PlanSummaryProps) {
       )}
 
       <div className="plan-quote">
-        {hasQuote ? (
+        {needsQuote ? (
+          <p className="plan-empty">
+            This job needs a custom quote. Send the request and we’ll confirm
+            the price before the visit.
+          </p>
+        ) : hasQuote ? (
           <ul className="plan-lines">
             {quote.lines.map((line) => (
               <li
@@ -86,7 +92,9 @@ export function PlanSummary({ values, quote, step, sent }: PlanSummaryProps) {
 
         <div className="plan-total" aria-live="polite">
           <span>Estimated total</span>
-          <strong>{hasQuote ? money(quote.total) : money(0)}</strong>
+          <strong>
+            {needsQuote ? 'Custom quote' : hasQuote ? money(quote.total) : money(0)}
+          </strong>
         </div>
         <p className="plan-note">
           Estimate only. We’ll confirm the final price before the visit.

@@ -8,6 +8,7 @@ import {
   serviceCitySuggestions,
   services,
 } from '../data'
+import { propertyConditionOptions } from '../cleaningRates'
 import {
   addonOptions,
   bathroomOptions,
@@ -111,6 +112,7 @@ export function EstimateForm() {
         service: value,
         bedrooms: nextWorkplace ? '' : currentValues.bedrooms,
         officeSpace: nextWorkplace ? currentValues.officeSpace : '',
+        bathrooms: nextWorkplace ? currentValues.bathrooms : '',
       }
     })
   }
@@ -346,7 +348,7 @@ export function EstimateForm() {
               </label>
             ) : (
               <label>
-                Number of bedrooms *
+                Bedrooms *
                 <select
                   name="bedrooms"
                   required
@@ -365,7 +367,7 @@ export function EstimateForm() {
               </label>
             )}
             <label>
-              {workplace ? 'Number of restrooms *' : 'Number of bathrooms *'}
+              {workplace ? 'Restrooms *' : 'Bathrooms *'}
               <select
                 name="bathrooms"
                 required
@@ -383,6 +385,22 @@ export function EstimateForm() {
               </select>
             </label>
           </div>
+          {workplace ? null : (
+            <label>
+              How’s the home looking?
+              <select
+                name="propertyCondition"
+                value={values.propertyCondition}
+                onChange={onFieldChange}
+              >
+                {propertyConditionOptions.map((option) => (
+                  <option value={option.value} key={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <div className="form-row">
             <label>
               Floor area *
@@ -686,7 +704,9 @@ export function EstimateForm() {
           <>
             <div className="plan-mobile-total" aria-live="polite">
               <span>Estimated total</span>
-              <strong>{money(quote.total)}</strong>
+              <strong>
+                {quote.needsQuote ? 'Custom quote' : money(quote.total)}
+              </strong>
             </div>
             <div className="form-actions">
               {step > 0 ? (

@@ -1,7 +1,7 @@
+import { propertyConditionOptions } from './cleaningRates'
 import {
   addonOptions,
   bathroomOptions,
-  bedroomOptions,
   cleaningTypeOptions,
   formatVisitDate,
   isWorkplaceService,
@@ -9,6 +9,7 @@ import {
   officeSpaceOptions,
   petOptions,
   restroomOptions,
+  roomSummary,
   serviceTitle,
   squareFootageOptions,
   timeWindowOptions,
@@ -40,6 +41,9 @@ export type EstimateRequestPayload = {
     additionalInfo: string
     preferredDate: string
     timeWindow: string
+    propertyCondition: string
+    rooms: string
+    needsQuote: boolean
   }
   quote: {
     lines: { label: string; amount: number }[]
@@ -72,7 +76,7 @@ function buildPayload(
       cleaningType: labelFor(cleaningTypeOptions, values.cleaningType),
       space: workplace
         ? labelFor(officeSpaceOptions, values.officeSpace)
-        : labelFor(bedroomOptions, values.bedrooms),
+        : roomSummary(values),
       bathrooms: labelFor(
         workplace ? restroomOptions : bathroomOptions,
         values.bathrooms,
@@ -86,13 +90,21 @@ function buildPayload(
       additionalInfo: values.additionalInfo,
       preferredDate: formatVisitDate(values.preferredDate),
       timeWindow: labelFor(timeWindowOptions, values.timeWindow),
+      propertyCondition: labelFor(
+        propertyConditionOptions,
+        values.propertyCondition,
+      ),
+      rooms: roomSummary(values),
+      needsQuote: quote.needsQuote,
     },
     quote: {
-      lines: quote.lines.map((line) => ({
-        label: line.label,
-        amount: line.amount,
-      })),
-      total: quote.total,
+      lines: quote.needsQuote
+        ? [{ label: 'Custom quote needed', amount: 0 }]
+        : quote.lines.map((line) => ({
+            label: line.label,
+            amount: line.amount,
+          })),
+      total: quote.needsQuote ? 0 : quote.total,
     },
   }
 }
