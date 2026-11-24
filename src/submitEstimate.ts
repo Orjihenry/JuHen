@@ -91,10 +91,9 @@ function buildPayload(
       additionalInfo: values.additionalInfo,
       preferredDate: formatVisitDate(values.preferredDate),
       timeWindow: labelFor(timeWindowOptions, values.timeWindow),
-      propertyCondition: labelFor(
-        propertyConditionOptions,
-        values.propertyCondition,
-      ),
+      propertyCondition: workplace
+        ? ''
+        : labelFor(propertyConditionOptions, values.propertyCondition),
       rooms: roomSummary(values),
       needsQuote: quote.needsQuote,
       estimatedTime: quote.durationLabel,

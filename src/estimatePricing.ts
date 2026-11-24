@@ -568,7 +568,9 @@ export function planFacts(values: EstimateValues) {
       ? labelFor(officeSpaceOptions, values.officeSpace)
       : roomSummary(values),
     workplace ? labelFor(restroomOptions, values.bathrooms) : '',
-    labelFor(propertyConditionOptions, values.propertyCondition),
+    workplace
+      ? ''
+      : labelFor(propertyConditionOptions, values.propertyCondition),
     labelFor(squareFootageOptions, values.squareFootage),
     labelFor(petOptions, values.pets),
   ]

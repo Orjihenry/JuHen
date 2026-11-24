@@ -15,7 +15,9 @@ Type: {{ $payload['details']['cleaningType'] }}
 Space: {{ $payload['details']['space'] ?? '' }}
 Rooms: {{ $payload['details']['rooms'] ?? '' }}
 Bathrooms: {{ $payload['details']['bathrooms'] ?? '' }}
-Condition: {{ $payload['details']['propertyCondition'] ?? '' }}
+@if (!empty($payload['details']['propertyCondition']))
+Condition: {{ $payload['details']['propertyCondition'] }}
+@endif
 Square footage: {{ $payload['details']['squareFootage'] ?? '' }}
 Pets: {{ $payload['details']['pets'] ?? '' }}
 Add-ons: {{ $payload['details']['addons'] ?? '' }}
