@@ -24,10 +24,13 @@ export function ContactPage() {
               <p className="eyebrow gold">Free estimate</p>
               <h2>Reach JuHen</h2>
               <p>
+                {/* Restore when a business line is in place.
                 Call{' '}
                 <a href="tel:+15551203480">(555) 120-3480</a> for same-week
                 openings, or send the form and we’ll follow up by phone or
                 email.
+                */}
+                Send the form and we’ll follow up by email.
               </p>
               <p>
                 Mon–Fri 9am–5pm

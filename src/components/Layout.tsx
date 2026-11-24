@@ -126,9 +126,11 @@ export function Layout() {
             </NavLink>
           </nav>
           <div className="header-cta">
+            {/* Restore when a business line is in place.
             <a className="phone" href="tel:+15551203480">
               (555) 120-3480
             </a>
+            */}
             <NavLink className="btn btn-primary btn-header" to="/estimate">
               <span className="btn-label-full">Request a quote</span>
               <span className="btn-label-short">Quote</span>
@@ -219,7 +221,9 @@ export function Layout() {
                 <span>St. John’s, NL</span>
                 <span>Mon–Fri 9am–5pm</span>
                 <span>Saturday by appointment</span>
+                {/* Restore when a business line is in place.
                 <a href="tel:+15551203480">(555) 120-3480</a>
+                */}
                 <a href="mailto:hello@juhencleaningservices.ca">
                   hello@juhencleaningservices.ca
                 </a>
