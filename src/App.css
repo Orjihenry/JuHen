@@ -187,7 +187,7 @@
   width: 100%;
   min-height: 540px;
   padding: 56px 0 80px;
-  background: #10221f url('/hero-home.jpg') center / cover no-repeat;
+  background: #10221f url('/hero-home.webp') center / cover no-repeat;
 }
 
 .hero::before {
@@ -1416,8 +1416,8 @@ textarea {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 0.8fr 1fr;
-  gap: 48px 64px;
+  grid-template-columns: 1.4fr 0.7fr 0.95fr 1fr;
+  gap: 48px 48px;
   width: 100%;
   padding-bottom: 56px;
 }

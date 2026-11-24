@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { services } from '../data'
 import { useTheme } from '../useTheme'
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -193,18 +194,27 @@ export function Layout() {
               </NavLink>
             </div>
             <div>
-              <h3>Pages</h3>
+              <h3>Quick links</h3>
               <nav className="footer-links" aria-label="Footer">
                 <NavLink to="/">Home</NavLink>
                 <NavLink to="/about">About</NavLink>
                 <NavLink to="/services">Services</NavLink>
                 <NavLink to="/faq">FAQ</NavLink>
                 <NavLink to="/contact">Contact</NavLink>
-                <NavLink to="/privacy">Privacy</NavLink>
               </nav>
             </div>
             <div>
-              <h3>Contact</h3>
+              <h3>What We Do</h3>
+              <nav className="footer-links" aria-label="Services">
+                {services.map((service) => (
+                  <NavLink to={`/services#${service.slug}`} key={service.slug}>
+                    {service.title}
+                  </NavLink>
+                ))}
+              </nav>
+            </div>
+            <div>
+              <h3>Get In Touch</h3>
               <div className="footer-links">
                 <span>St. John’s, NL</span>
                 <span>Mon–Fri 9am–5pm</span>
@@ -221,8 +231,10 @@ export function Layout() {
               © {new Date().getFullYear()} JuHen Cleaning Services. All rights
               reserved.
             </span>
-            <NavLink to="/privacy">Privacy</NavLink>
-            <span>Insured · Bonded · Locally owned</span>
+            <span>
+              <NavLink to="/privacy">Privacy Policy</NavLink>
+              <NavLink to="/terms">Cookie Policy</NavLink>
+            </span>
           </div>
         </div>
       </footer>
