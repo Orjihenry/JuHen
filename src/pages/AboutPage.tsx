@@ -26,11 +26,11 @@ export function AboutPage() {
       <section className="page-hero">
         <div className="wrap">
           <p className="eyebrow">About</p>
-          <h1>Homes that feel looked after.</h1>
+          <h1>Homes and offices that feel looked after.</h1>
           <p className="lede">
-            JuHen started because busy households don’t need a franchise script.
+            JuHen started because busy households and businesses don’t need a franchise script.
             They need people who show up, do the work, and leave the place
-            ready to live in. We clean in St. John’s, Mount Pearl, Paradise,
+            ready to live or work in. We clean in St. John’s, Mount Pearl, Paradise,
             CBS, Torbay, and nearby.
           </p>
         </div>
@@ -40,10 +40,15 @@ export function AboutPage() {
         <div className="wrap about">
           <div className="about-copy">
             <p className="eyebrow">Our story</p>
-            <h2>Built around how families actually live.</h2>
+            <h2>
+              Built around how families actually live.
+              <br />
+              And how busy businesses are.
+            </h2>
             <p className="lede">
-              We work in houses, condos, and apartments—places with pets,
-              backpacks by the door, and weeks that get away from you.
+              Houses, condos, and apartments with pets, backpacks by the door,
+              and weeks that get away from you. Offices and shops that need to
+              be ready before the next open.
             </p>
             <p>
               Every visit uses a written checklist you can customize. We let
@@ -57,7 +62,7 @@ export function AboutPage() {
               <div className="step">
                 <span className="num">1</span>
                 <div>
-                  <strong>Tell us about the home</strong>
+                  <strong>Tell us about your space</strong>
                   <p>Size, pets, frequency, and any problem areas.</p>
                 </div>
               </div>
