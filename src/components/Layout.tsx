@@ -189,7 +189,7 @@ export function Layout() {
               </NavLink>
               <p>
                 Residential, commercial, and specialty cleaning for spaces that
-                should feel looked after, without you doing it yourself.
+                should feel looked after, without the extra burden on you.
               </p>
               <NavLink className="btn btn-primary" to="/estimate">
                 Request a quote

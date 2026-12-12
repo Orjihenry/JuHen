@@ -16,7 +16,7 @@ export const serviceAreaList =
 export const serviceAreaCopy = `Homes and workplaces in ${serviceAreaList}—about ${SERVICE_RADIUS_KM} km.`
 
 export const CITY_MESSAGE =
-  'Enter a city we serve in the St. John’s area, or call us if you’re farther out.'
+  'Enter a city we serve (St. John’s, Mount Pearl, Paradise, CBS, Torbay, or nearby), or call us if you’re farther out.'
 
 export const POSTAL_AREA_MESSAGE =
   'We serve Newfoundland postal codes (starting with A). Call us if you’re farther out.'
@@ -91,7 +91,7 @@ export const services = [
     slug: 'residential',
     icon: '⌂',
     title: 'Residential Cleaning',
-    copy: 'Standard house cleaning for homes, condos, and apartments—kitchens, baths, floors, and living spaces.',
+    copy: 'Regular house cleaning for homes, condos, and apartments. Kitchens, baths, floors, and living rooms.',
     details:
       'Day-to-day residential cleaning for occupied homes. We follow a room-by-room checklist so kitchens, bathrooms, and living areas stay consistently fresh.',
     includes: [
@@ -105,7 +105,7 @@ export const services = [
     slug: 'move',
     icon: '⇢',
     title: 'Move-in / move-out',
-    copy: 'Empty-home and turnover cleans so a space is ready to show, settle into, or hand back to a landlord.',
+    copy: 'Empty-home cleans for moving day, listings, or handing the keys back.',
     details:
       'We clean vacant homes and units so they photograph well, pass a walkthrough, or feel ready on moving day. Cabinets, appliances, and floors get the extra attention a lived-in clean skips.',
     includes: [
@@ -119,7 +119,7 @@ export const services = [
     slug: 'office',
     icon: '▣',
     title: 'Office Cleaning',
-    copy: 'Desks, meeting rooms, and reception areas cleaned around your workday so the suite is ready for the next morning.',
+    copy: 'Desks, meeting rooms, and washrooms, usually after hours so the office is ready in the morning.',
     details:
       'Scheduled or after-hours cleaning for professional offices and shared suites. We work around your hours so workstations and common areas are ready for the next business day.',
     includes: [
@@ -133,7 +133,7 @@ export const services = [
     slug: 'commercial',
     icon: '▦',
     title: 'Commercial Cleaning',
-    copy: 'Retail, shops, and small commercial spaces—public areas, restrooms, and floors that need to look open-ready.',
+    copy: 'Shops and small commercial spaces: floors, washrooms, and the bits customers see first.',
     details:
       'Cleaning for storefronts, shops, and other small commercial spaces. We focus on the areas customers see first and leave the space ready for the next open.',
     includes: [
@@ -147,7 +147,7 @@ export const services = [
     slug: 'airbnb',
     icon: '⇄',
     title: 'Airbnb turnover',
-    copy: 'Guest-ready resets between stays—beds, baths, kitchen, and a quick walkthrough so the listing is ready to book again.',
+    copy: 'Between-guest resets: beds, baths, kitchen, and a walkthrough before the next check-in.',
     details:
       'Short-term rental turnovers between guests. We reset the unit to listing standard so the next arrival walks into a clean, stocked-looking space.',
     includes: [
@@ -332,17 +332,17 @@ export const reviews = [
 export const reasons = [
   {
     icon: '◎',
-    title: 'People you recognize',
-    copy: 'Most visits, you see the same people. If someone new is coming, we name them first—not a surprise at the door.',
+    title: 'Same people',
+    copy: 'We try to send the same cleaners to your place. If someone new is coming, you hear it from us before they knock.',
   },
   {
     icon: '☰',
-    title: 'A checklist you can see',
-    copy: 'Every visit follows a written, room-by-room list you can change. Kitchens, baths, and floors are done the same way each time.',
+    title: 'A written list',
+    copy: 'Kitchen, baths, floors, dusting. Same order each visit. You can add or skip rooms when you book.',
   },
   {
     icon: '✓',
-    title: 'A quote that stays put',
-    copy: 'Add-ons are optional and priced before we start. The number you approve is the number on the visit—no extras after we leave.',
+    title: 'The quote holds',
+    copy: 'Add-ons are priced before we start. We don’t tack on extras after we leave.',
   },
 ]

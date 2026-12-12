@@ -669,7 +669,8 @@ export function EstimateForm() {
             </p>
           ) : (
             <p className="field-hint">
-              We serve St. John’s and nearby communities, about 40 km.
+              We serve St. John’s, Mount Pearl, Paradise, CBS, Torbay, and
+              nearby, about 40 km.
             </p>
           )}
           <label className="form-consent">

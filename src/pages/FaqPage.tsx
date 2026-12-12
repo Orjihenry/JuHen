@@ -14,7 +14,7 @@ function panelId(id: string) {
 export function FaqPage() {
   usePageTitle(
     'FAQ | JuHen Cleaning Services',
-    'Booking, weekends, what’s included, and how JuHen Cleaning Services works in St. John’s and nearby.',
+    'Booking, weekends, what’s included, and how JuHen Cleaning Services works in St. John’s, Mount Pearl, Paradise, and nearby.',
   )
   const [activeId, setActiveId] = useState(faqs[0].id)
   const [openQuestion, setOpenQuestion] = useState<string | null>(

@@ -290,7 +290,6 @@
   color: #e8f4f1;
   border-radius: 28px;
   padding: 32px;
-  min-height: 420px;
   box-shadow: var(--shadow);
   position: relative;
   overflow: hidden;
@@ -351,6 +350,13 @@
   border-radius: 999px;
   padding: 6px 12px;
   font-size: 0.85rem;
+}
+
+.hero-card-note {
+  margin: 0;
+  color: #d7eee9;
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 .section {

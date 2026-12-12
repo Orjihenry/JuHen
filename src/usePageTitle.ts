@@ -60,7 +60,11 @@ export function usePageTitle(
     upsertMeta('property', 'og:description', description)
     upsertMeta('property', 'og:url', canonical)
     upsertMeta('property', 'og:image', OG_IMAGE)
-    upsertMeta('property', 'og:image:alt', 'JuHen Cleaning Services in St. John’s, Newfoundland')
+    upsertMeta(
+      'property',
+      'og:image:alt',
+      'JuHen Cleaning Services on the Northeast Avalon, Newfoundland',
+    )
     upsertMeta('name', 'twitter:card', 'summary_large_image')
     upsertMeta('name', 'twitter:title', title)
     upsertMeta('name', 'twitter:description', description)

@@ -4,7 +4,7 @@ import { usePageTitle } from '../usePageTitle'
 export function ContactPage() {
   usePageTitle(
     'Contact | JuHen Cleaning Services',
-    'Email JuHen Cleaning Services in St. John’s. We answer on business days, usually within one business day.',
+    'Email JuHen Cleaning Services. We serve St. John’s, Mount Pearl, Paradise, CBS, Torbay, and nearby, and usually reply within one business day.',
   )
   return (
     <main>
