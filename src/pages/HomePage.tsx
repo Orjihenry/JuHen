@@ -33,15 +33,19 @@ export function HomePage() {
             <ul className="checklist">
               <li>
                 <span className="check">✓</span>
-                Kitchen counters, sinks, appliance exteriors, floors
+                Kitchen counters, sinks, appliance exteriors, and floors
               </li>
               <li>
                 <span className="check">✓</span>
-                Bathrooms: showers, toilets, vanities, mirrors
+                Bathrooms, restrooms, vanities, and high-touch surfaces
               </li>
               <li>
                 <span className="check">✓</span>
-                Dusting, vacuuming, and mopping
+                Desks, meeting rooms, and living areas
+              </li>
+              <li>
+                <span className="check">✓</span>
+                Dusting, vacuuming, mopping, and trash
               </li>
               <li>
                 <span className="check">✓</span>
@@ -49,8 +53,8 @@ export function HomePage() {
               </li>
             </ul>
             <p className="hero-card-note">
-              Tell us if a room is off-limits. Products are safe around kids
-              and pets.
+              Tell us if a room or desk is off-limits. Products are safe
+              around kids and pets.
             </p>
           </aside>
         </div>

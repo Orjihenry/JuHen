@@ -47,8 +47,8 @@ export function ServicesPage() {
           <div>
             <h2>Not sure which visit you need?</h2>
             <p>
-              Tell us the size of the space and the service you need. We’ll
-              send a clear estimate.
+              Tell us the size of the space and what you need done. We’ll say
+              which visit fits and send a clear estimate.
             </p>
           </div>
           <Link className="btn btn-primary" to="/estimate">
