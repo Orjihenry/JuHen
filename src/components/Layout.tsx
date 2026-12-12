@@ -188,8 +188,8 @@ export function Layout() {
                 </span>
               </NavLink>
               <p>
-                Residential, commercial, and specialty cleaning for spaces that
-                should feel looked after, without the extra burden on you.
+                House, office, and Airbnb cleaning. We show up, do the work,
+                and leave you with less to manage.
               </p>
               <NavLink className="btn btn-primary" to="/estimate">
                 Request a quote
@@ -206,7 +206,7 @@ export function Layout() {
               </nav>
             </div>
             <div>
-              <h3>What We Do</h3>
+              <h3>Services</h3>
               <nav className="footer-links" aria-label="Services">
                 {services.map((service) => (
                   <NavLink to={`/services#${service.slug}`} key={service.slug}>
@@ -216,7 +216,7 @@ export function Layout() {
               </nav>
             </div>
             <div>
-              <h3>Get In Touch</h3>
+              <h3>Contact</h3>
               <div className="footer-links">
                 <span>St. John’s, NL</span>
                 <span>Mon–Fri 9am–5pm</span>

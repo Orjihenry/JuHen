@@ -19,7 +19,7 @@ const values = [
 export function AboutPage() {
   usePageTitle(
     'About | JuHen Cleaning Services',
-    'JuHen is a locally owned cleaning team in St. John’s. Same people, a checklist you can see, and a quote that stays put.',
+    'JuHen is a locally owned cleaning team serving St. John’s, Mount Pearl, Paradise, CBS, Torbay, and nearby.',
   )
   return (
     <main>
@@ -28,9 +28,10 @@ export function AboutPage() {
           <p className="eyebrow">About</p>
           <h1>Homes that feel looked after.</h1>
           <p className="lede">
-            JuHen Cleaning Services started because most busy households do not need a franchise
-            script, they need reliable people who show up, do the work, and
-            leave the home ready to live in. We are a small team of people who are dedicated to providing the best cleaning service possible.
+            JuHen started because busy households don’t need a franchise script.
+            They need people who show up, do the work, and leave the place
+            ready to live in. We clean in St. John’s, Mount Pearl, Paradise,
+            CBS, Torbay, and nearby.
           </p>
         </div>
       </section>
@@ -70,7 +71,7 @@ export function AboutPage() {
               <div className="step">
                 <span className="num">3</span>
                 <div>
-                  <strong>We clean. You walk into calm.</strong>
+                  <strong>We show up and do the work.</strong>
                   <p>Same-day notes after the visit if anything needs a follow-up.</p>
                 </div>
               </div>

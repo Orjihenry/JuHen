@@ -12,7 +12,7 @@ export function ServicesPage() {
       <section className="page-hero">
         <div className="wrap">
           <p className="eyebrow">Services</p>
-          <h1>Cleaning for homes, offices, and spaces in between.</h1>
+          <h1>Cleaning for homes, offices, and Airbnbs.</h1>
           <p className="lede">
             We work in St. John’s, Mount Pearl, Paradise, CBS, Torbay, and
             nearby. Every visit uses a written list you can change. We bring

@@ -11,7 +11,7 @@ export function ContactPage() {
       <section className="page-hero">
         <div className="wrap">
           <p className="eyebrow">Contact</p>
-          <h1>We are more than happy to hear from you.</h1>
+          <h1>Tell us what you need.</h1>
           <p className="lede">
             Serving St. John’s, Mount Pearl, Paradise, CBS, Torbay, and
             Portugal Cove–St. Philip’s—about 40 km. Typical reply time is under
