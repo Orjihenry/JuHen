@@ -719,12 +719,7 @@ export function EstimateForm() {
         ) : (
           <>
             <div className="plan-mobile-total" aria-live="polite">
-              <span>
-                Estimated total
-                {quote.durationLabel ? (
-                  <small>{quote.durationLabel}</small>
-                ) : null}
-              </span>
+              <span>Estimated total</span>
               <strong>
                 {quote.needsQuote ? 'Custom quote' : money(quote.total)}
               </strong>
