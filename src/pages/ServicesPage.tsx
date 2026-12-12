@@ -5,7 +5,7 @@ import { usePageTitle } from '../usePageTitle'
 export function ServicesPage() {
   usePageTitle(
     'Services | JuHen Cleaning Services',
-    'Residential, office, Airbnb, and move-in/out cleaning in St. John’s, Mount Pearl, Paradise, and nearby. See what’s included.',
+    'Residential, office, Airbnb, and move-in/out cleaning in St. John’s, Mount Pearl, Paradise, CBS, Torbay, and nearby. See what’s included.',
   )
   return (
     <main>
@@ -14,8 +14,9 @@ export function ServicesPage() {
           <p className="eyebrow">Services</p>
           <h1>Cleaning for homes, offices, and spaces in between.</h1>
           <p className="lede">
-            Every visit uses a written checklist you can customize. We bring
-            supplies, and we quote extras before we start—not after.
+            We work in St. John’s, Mount Pearl, Paradise, CBS, Torbay, and
+            nearby. Every visit uses a written list you can change. We bring
+            supplies, and extras are quoted before we start.
           </p>
         </div>
       </section>

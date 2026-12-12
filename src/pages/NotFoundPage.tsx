@@ -4,7 +4,7 @@ import { usePageTitle } from '../usePageTitle'
 export function NotFoundPage() {
   usePageTitle(
     'Page not found | JuHen Cleaning Services',
-    'That page is not on JuHen Cleaning Services. Head home or request a quote in St. John’s.',
+    'That page is not on JuHen Cleaning Services. Head home or request a quote.',
     { noindex: true },
   )
 

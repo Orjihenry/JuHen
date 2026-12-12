@@ -28,9 +28,9 @@ export function PrivacyPage() {
               This Privacy Policy explains how JuHen Cleaning Services
               (“JuHen”, “we”, “us”) collects, uses, discloses, and safeguards
               personal information in the course of providing residential,
-              commercial, and specialty cleaning services in St. John’s,
-              Newfoundland and Labrador, and nearby communities, and in
-              operating this website.
+              commercial, and specialty cleaning services in St. John’s, Mount
+              Pearl, Paradise, and nearby communities in Newfoundland and
+              Labrador, and in operating this website.
             </p>
             <p>
               We follow the principles for the protection of personal
