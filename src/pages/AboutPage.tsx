@@ -46,8 +46,8 @@ export function AboutPage() {
               backpacks by the door, and weeks that get away from you.
             </p>
             <p>
-              Every visit uses a written checklist you can customize. We
-              communicate if we are running late, and we never send a rotating
+              Every visit uses a written checklist you can customize. We let
+              you know if we’re running late, and we never send a rotating
               crew of strangers without telling you first.
             </p>
           </div>

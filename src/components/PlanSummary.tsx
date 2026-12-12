@@ -25,7 +25,7 @@ export function PlanSummary({ values, quote, step, sent }: PlanSummaryProps) {
       <p>
         {sent
           ? 'We’ll confirm this price after we review the home.'
-          : 'Details stay grouped so the quote stays compact.'}
+          : 'This updates as you fill in the form.'}
       </p>
 
       <ol className="plan-steps" aria-label="Estimate steps">
@@ -62,7 +62,7 @@ export function PlanSummary({ values, quote, step, sent }: PlanSummaryProps) {
         </dl>
       ) : (
         <p className="plan-empty">
-          Choose a service and space size to build your plan.
+          Choose a service and the size of the space to get started.
         </p>
       )}
 

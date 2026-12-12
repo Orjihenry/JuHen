@@ -62,8 +62,8 @@ export function HomePage() {
             <p className="eyebrow">Services</p>
             <h2>Homes, offices, and Airbnbs.</h2>
             <p className="lede">
-              Our design is to work out what fits your home and how you live. The
-              point is to take it off your plate, not hand you more to do.
+              We work out what fits your home and how you live. The point is
+              to take it off your plate, not hand you more to do.
             </p>
           </div>
           <div className="cards">

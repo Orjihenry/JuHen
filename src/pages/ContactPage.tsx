@@ -13,8 +13,8 @@ export function ContactPage() {
           <p className="eyebrow">Contact</p>
           <h1>Tell us what you need.</h1>
           <p className="lede">
-            Serving St. John’s, Mount Pearl, Paradise, CBS, Torbay, and
-            Portugal Cove–St. Philip’s—about 40 km. Typical reply time is under
+            We clean in St. John’s, Mount Pearl, Paradise, CBS, Torbay, and
+            Portugal Cove–St. Philip’s (about 40 km from downtown St. John’s). Typical reply time is under
             one business day.
           </p>
         </div>

@@ -93,7 +93,7 @@ export const services = [
     title: 'Residential Cleaning',
     copy: 'Regular house cleaning for homes, condos, and apartments. Kitchens, baths, floors, and living rooms.',
     details:
-      'Day-to-day residential cleaning for occupied homes. We follow a room-by-room checklist so kitchens, bathrooms, and living areas stay consistently fresh.',
+      'Regular cleaning for homes you’re living in. We follow a room-by-room checklist for kitchens, bathrooms, and living areas.',
     includes: [
       'Kitchen counters, sinks, appliance exteriors, and floors',
       'Bathrooms: showers, toilets, vanities, and mirrors',
@@ -112,7 +112,7 @@ export const services = [
       'Cabinets, drawers, and closet interiors',
       'Appliances inside and out when accessible',
       'Floors, windowsills, and bathroom fixtures',
-      'A walkthrough-ready finish for keys or photos',
+      'Ready for a walkthrough, keys, or listing photos',
     ],
   },
   {
@@ -121,7 +121,7 @@ export const services = [
     title: 'Office Cleaning',
     copy: 'Desks, meeting rooms, and washrooms, usually after hours so the office is ready in the morning.',
     details:
-      'Scheduled or after-hours cleaning for professional offices and shared suites. We work around your hours so workstations and common areas are ready for the next business day.',
+      'Scheduled or after-hours cleaning for offices and shared suites. We work around your hours so desks and common areas are ready the next morning.',
     includes: [
       'Reception, conference rooms, and open work areas',
       'Desks, glass, and high-touch surfaces',
@@ -135,7 +135,7 @@ export const services = [
     title: 'Commercial Cleaning',
     copy: 'Shops and small commercial spaces: floors, washrooms, and the bits customers see first.',
     details:
-      'Cleaning for storefronts, shops, and other small commercial spaces. We focus on the areas customers see first and leave the space ready for the next open.',
+      'Cleaning for storefronts, shops, and other small commercial spaces. We focus on the areas customers see first and leave it ready to open.',
     includes: [
       'Sales floors, waiting areas, and entryways',
       'Restrooms and staff rooms',
@@ -149,12 +149,12 @@ export const services = [
     title: 'Airbnb turnover',
     copy: 'Between-guest resets: beds, baths, kitchen, and a walkthrough before the next check-in.',
     details:
-      'Short-term rental turnovers between guests. We reset the unit to listing standard so the next arrival walks into a clean, stocked-looking space.',
+      'Short-term rental turnovers between guests. We reset beds, baths, kitchen, and floors so the next guest walks into a clean unit.',
     includes: [
       'Beds stripped and remade with fresh linens when supplied',
       'Kitchen, dishes, and appliance exteriors',
-      'Bathrooms reset and restocked surfaces wiped',
-      'Floors, trash, and a guest-ready walkthrough',
+      'Bathrooms cleaned and surfaces wiped',
+      'Floors, trash, and a last look before the next check-in',
     ],
   },
 ]
@@ -186,7 +186,7 @@ export const faqs = [
       {
         question: 'How often should I book?',
         answer:
-          'Most homes do well bi-weekly. Weekly if you have pets or kids. Monthly or a one-off deep clean if the space is small or already tidy.',
+          'Most homes book every two weeks. Weekly if you have pets or kids. Monthly or a one-off deep clean if the space is small or already tidy.',
       },
     ],
   },
@@ -212,7 +212,7 @@ export const faqs = [
       {
         question: 'Offices, shops, Airbnbs, or a move?',
         answer:
-          'Yes. Offices and small shops can be after hours. Airbnb turnovers reset beds, baths, kitchen, and floors. Move-in/out covers empty homes—cabinets, appliances, and a walkthrough-ready finish.',
+          'Yes. Offices and small shops can be after hours. Airbnb turnovers reset beds, baths, kitchen, and floors. Move-in/out covers empty homes—cabinets, appliances, and a finish ready for a walkthrough.',
       },
     ],
   },
