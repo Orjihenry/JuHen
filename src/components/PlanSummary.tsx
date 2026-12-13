@@ -91,7 +91,10 @@ export function PlanSummary({ values, quote, step, sent }: PlanSummaryProps) {
         )}
 
         <div className="plan-total" aria-live="polite">
-          <span>Estimated total</span>
+          <span>
+            Estimated total{' '}
+            <span className="plan-tax-note">(before tax)</span>
+          </span>
           <strong>
             {needsQuote ? 'Custom quote' : hasQuote ? money(quote.total) : money(0)}
           </strong>

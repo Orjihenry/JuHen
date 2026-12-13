@@ -1002,6 +1002,13 @@
   letter-spacing: -0.03em;
 }
 
+.plan-tax-note {
+  font-size: 0.78em;
+  font-weight: 500;
+  color: #f4c95d;
+  letter-spacing: 0.02em;
+}
+
 .plan-note {
   margin-top: 10px;
   font-size: 0.82rem;

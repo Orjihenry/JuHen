@@ -734,7 +734,10 @@ export function EstimateForm() {
         ) : (
           <>
             <div className="plan-mobile-total" aria-live="polite">
-              <span>Estimated total</span>
+              <span>
+                Estimated total{' '}
+                <span className="plan-tax-note">(before tax)</span>
+              </span>
               <strong>
                 {quote.needsQuote ? 'Custom quote' : money(quote.total)}
               </strong>
