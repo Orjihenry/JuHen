@@ -25,23 +25,19 @@ class QuoteRequestTest extends TestCase
                 'city' => "St. John's",
                 'postalCode' => 'A1A 1A1',
             ],
-            'details' => [
-                'service' => 'Residential cleaning',
-                'cleaningType' => 'Standard cleaning',
-                'space' => '3 bedrooms',
-                'bathrooms' => '2 bathrooms',
-                'squareFootage' => '1,001–2,000 sq ft',
-                'pets' => 'No pets',
-                'addons' => 'Oven',
+            'job' => [
+                'service' => 'residential',
+                'cleaningType' => 'standard',
+                'bedrooms' => '3',
+                'officeSpace' => '',
+                'bathrooms' => '2',
+                'propertyCondition' => 'average',
+                'squareFootage' => '2001-3000',
+                'pets' => 'no',
+                'addons' => [],
                 'additionalInfo' => '',
-                'preferredDate' => 'Sat, Nov 15',
-                'timeWindow' => 'Morning (9am–12pm)',
-            ],
-            'quote' => [
-                'lines' => [
-                    ['label' => '3 bedrooms visit', 'amount' => 190],
-                ],
-                'total' => 190,
+                'preferredDate' => '2026-11-15',
+                'timeWindow' => 'morning',
             ],
         ], $overrides);
     }
@@ -57,7 +53,59 @@ class QuoteRequestTest extends TestCase
         Mail::assertSent(QuoteRequestMail::class, function (QuoteRequestMail $mail) {
             return $mail->hasTo(config('mail.quote.to'))
                 && $mail->hasFrom(config('mail.from.address'), 'Ada Bartlett')
-                && $mail->hasReplyTo('ada@example.com', 'Ada Bartlett');
+                && $mail->hasReplyTo('ada@example.com', 'Ada Bartlett')
+                && $mail->payload['quote']['total'] === 258
+                && $mail->payload['details']['needsQuote'] === false;
+        });
+    }
+
+    public function test_it_ignores_a_browser_posted_total(): void
+    {
+        Mail::fake();
+
+        $this->postJson('/api/estimates', $this->payload([
+            'quote' => [
+                'lines' => [
+                    ['label' => 'Discounted visit', 'amount' => 1],
+                ],
+                'total' => 1,
+            ],
+            'details' => [
+                'needsQuote' => true,
+                'estimatedTime' => 'About 10 hours',
+            ],
+        ]))
+            ->assertOk();
+
+        Mail::assertSent(QuoteRequestMail::class, function (QuoteRequestMail $mail) {
+            return $mail->payload['quote']['total'] === 258
+                && $mail->payload['details']['needsQuote'] === false
+                && collect($mail->payload['quote']['lines'])->contains(
+                    fn (array $line): bool => $line['label'] === 'Cleaning visit' && $line['amount'] === 213,
+                );
+        });
+    }
+
+    public function test_it_does_not_email_a_total_for_office_jobs(): void
+    {
+        Mail::fake();
+
+        $this->postJson('/api/estimates', $this->payload([
+            'job' => [
+                'service' => 'office',
+                'officeSpace' => '3-5',
+                'bathrooms' => '2',
+            ],
+            'quote' => [
+                'total' => 50,
+                'lines' => [['label' => 'Office visit', 'amount' => 50]],
+            ],
+        ]))
+            ->assertOk();
+
+        Mail::assertSent(QuoteRequestMail::class, function (QuoteRequestMail $mail) {
+            return $mail->payload['details']['needsQuote'] === true
+                && $mail->payload['quote']['total'] === 0;
         });
     }
 

@@ -233,7 +233,7 @@ export function EstimateForm() {
     setFieldErrors({})
 
     try {
-      await submitEstimate(values, quote, honeypot, privacyConsent)
+      await submitEstimate(values, honeypot, privacyConsent)
       setSent(true)
       await showSuccess(
         'Request sent',

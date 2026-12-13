@@ -1,19 +1,4 @@
-import { propertyConditionOptions } from './cleaningRates'
 import {
-  addonOptions,
-  bathroomOptions,
-  cleaningTypeOptions,
-  formatVisitDate,
-  isWorkplaceService,
-  labelFor,
-  officeSpaceOptions,
-  petOptions,
-  restroomOptions,
-  roomSummary,
-  serviceTitle,
-  squareFootageOptions,
-  timeWindowOptions,
-  type EstimateQuote,
   type EstimateValues,
 } from './estimatePricing'
 import { errorFromResponse } from './alerts'
@@ -30,36 +15,27 @@ export type EstimateRequestPayload = {
     city: string
     postalCode: string
   }
-  details: {
+  job: {
     service: string
     cleaningType: string
-    space: string
+    bedrooms: string
+    officeSpace: string
     bathrooms: string
+    propertyCondition: string
     squareFootage: string
     pets: string
-    addons: string
+    addons: string[]
     additionalInfo: string
     preferredDate: string
     timeWindow: string
-    propertyCondition: string
-    rooms: string
-    needsQuote: boolean
-    estimatedTime: string
-  }
-  quote: {
-    lines: { label: string; amount: number }[]
-    total: number
   }
 }
 
 function buildPayload(
   values: EstimateValues,
-  quote: EstimateQuote,
   honeypot: string,
   privacyConsent: boolean,
 ): EstimateRequestPayload {
-  const workplace = isWorkplaceService(values.service)
-
   return {
     website: honeypot,
     privacyConsent,
@@ -72,47 +48,25 @@ function buildPayload(
       city: values.city,
       postalCode: values.postalCode,
     },
-    details: {
-      service: serviceTitle(values.service),
-      cleaningType: labelFor(cleaningTypeOptions, values.cleaningType),
-      space: workplace
-        ? labelFor(officeSpaceOptions, values.officeSpace)
-        : roomSummary(values),
-      bathrooms: labelFor(
-        workplace ? restroomOptions : bathroomOptions,
-        values.bathrooms,
-      ),
-      squareFootage: labelFor(squareFootageOptions, values.squareFootage),
-      pets: labelFor(petOptions, values.pets),
-      addons: addonOptions
-        .filter((addon) => values.addons.includes(addon.id))
-        .map((addon) => addon.label)
-        .join(', '),
+    job: {
+      service: values.service,
+      cleaningType: values.cleaningType,
+      bedrooms: values.bedrooms,
+      officeSpace: values.officeSpace,
+      bathrooms: values.bathrooms,
+      propertyCondition: values.propertyCondition,
+      squareFootage: values.squareFootage,
+      pets: values.pets,
+      addons: values.addons,
       additionalInfo: values.additionalInfo,
-      preferredDate: formatVisitDate(values.preferredDate),
-      timeWindow: labelFor(timeWindowOptions, values.timeWindow),
-      propertyCondition: workplace
-        ? ''
-        : labelFor(propertyConditionOptions, values.propertyCondition),
-      rooms: roomSummary(values),
-      needsQuote: quote.needsQuote,
-      estimatedTime: quote.durationLabel,
-    },
-    quote: {
-      lines: quote.needsQuote
-        ? [{ label: 'Custom quote needed', amount: 0 }]
-        : quote.lines.map((line) => ({
-            label: line.label,
-            amount: line.amount,
-          })),
-      total: quote.needsQuote ? 0 : quote.total,
+      preferredDate: values.preferredDate,
+      timeWindow: values.timeWindow,
     },
   }
 }
 
 export async function submitEstimate(
   values: EstimateValues,
-  quote: EstimateQuote,
   honeypot = '',
   privacyConsent = false,
 ) {
@@ -122,7 +76,7 @@ export async function submitEstimate(
       Accept: 'application/json',
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(buildPayload(values, quote, honeypot, privacyConsent)),
+    body: JSON.stringify(buildPayload(values, honeypot, privacyConsent)),
   })
 
   const data: unknown = await response.json().catch(() => null)

@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Services\QuoteEstimator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreQuoteRequest extends FormRequest
 {
@@ -26,6 +28,20 @@ class StoreQuoteRequest extends FormRequest
         }
 
         $this->merge(['contact' => $contact]);
+
+        $job = $this->input('job');
+
+        if (! is_array($job)) {
+            return;
+        }
+
+        foreach (['bedrooms', 'officeSpace', 'bathrooms', 'propertyCondition', 'pets', 'timeWindow', 'preferredDate', 'additionalInfo'] as $key) {
+            if (($job[$key] ?? null) === '') {
+                $job[$key] = null;
+            }
+        }
+
+        $this->merge(['job' => $job]);
     }
 
     public function rules(): array
@@ -46,24 +62,27 @@ class StoreQuoteRequest extends FormRequest
             'contact.address' => ['required', 'string', 'max:200'],
             'contact.city' => ['required', 'string', 'max:200'],
             'contact.postalCode' => ['required', 'string', 'max:20', 'regex:/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/'],
-            'details.service' => ['required', 'string', 'max:200'],
-            'details.cleaningType' => ['required', 'string', 'max:200'],
-            'details.space' => ['nullable', 'string', 'max:2000'],
-            'details.rooms' => ['nullable', 'string', 'max:2000'],
-            'details.propertyCondition' => ['nullable', 'string', 'max:200'],
-            'details.needsQuote' => ['nullable', 'boolean'],
-            'details.estimatedTime' => ['nullable', 'string', 'max:80'],
-            'details.bathrooms' => ['nullable', 'string', 'max:200'],
-            'details.squareFootage' => ['nullable', 'string', 'max:200'],
-            'details.pets' => ['nullable', 'string', 'max:200'],
-            'details.addons' => ['nullable', 'string', 'max:500'],
-            'details.additionalInfo' => ['nullable', 'string', 'max:2000'],
-            'details.preferredDate' => ['nullable', 'string', 'max:200'],
-            'details.timeWindow' => ['nullable', 'string', 'max:200'],
-            'quote.lines' => ['nullable', 'array', 'max:50'],
-            'quote.lines.*.label' => ['required', 'string', 'max:200'],
-            'quote.lines.*.amount' => ['required', 'numeric'],
-            'quote.total' => ['required', 'numeric'],
+            'job.service' => ['required', 'string', Rule::in(['residential', 'airbnb', 'move', 'office', 'commercial'])],
+            'job.cleaningType' => ['required', 'string', Rule::in(['standard', 'deep', 'construction', 'biweekly'])],
+            'job.bedrooms' => ['nullable', 'string', Rule::in(['1', '2', '3', '4'])],
+            'job.officeSpace' => ['nullable', 'string', Rule::in(['1-2', '3-5', '6-10', '11+'])],
+            'job.bathrooms' => ['nullable', 'string', Rule::in(['1', '1.5', '2', '2.5', '3', '3.5', '4'])],
+            'job.propertyCondition' => ['nullable', 'string', Rule::in(['light', 'average', 'moderate', 'heavy', 'extreme'])],
+            'job.squareFootage' => ['required', 'string', Rule::in([
+                '0-500',
+                '501-1000',
+                '1001-2000',
+                '2001-3000',
+                '3001-5000',
+                '5001-10000',
+                '10001+',
+            ])],
+            'job.pets' => ['nullable', 'string', Rule::in(['no', 'cats', 'dogs', 'multiple', 'other'])],
+            'job.addons' => ['nullable', 'array', 'max:20'],
+            'job.addons.*' => ['string', Rule::in(QuoteEstimator::addonIds())],
+            'job.additionalInfo' => ['nullable', 'string', 'max:2000'],
+            'job.preferredDate' => ['nullable', 'string', 'max:20'],
+            'job.timeWindow' => ['nullable', 'string', Rule::in(['morning', 'afternoon', 'evening', 'flexible'])],
         ];
     }
 

@@ -4,13 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreQuoteRequest;
 use App\Mail\QuoteRequestMail;
+use App\Services\QuoteEstimator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Mail;
 use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
 
 class QuoteRequestController extends Controller
 {
-    public function store(StoreQuoteRequest $request): JsonResponse
+    public function store(StoreQuoteRequest $request, QuoteEstimator $estimator): JsonResponse
     {
         if (filled($request->input('website'))) {
             return response()->json(['ok' => true]);
@@ -22,8 +23,22 @@ class QuoteRequestController extends Controller
             throw new ServiceUnavailableHttpException;
         }
 
+        $validated = $request->validated();
+        $priced = $estimator->quote($validated['job']);
+
+        $payload = [
+            'contact' => $validated['contact'],
+            'details' => $priced['details'],
+            'quote' => [
+                'lines' => $priced['needsQuote']
+                    ? [['label' => 'Custom quote needed', 'amount' => 0]]
+                    : $priced['lines'],
+                'total' => $priced['needsQuote'] ? 0 : $priced['total'],
+            ],
+        ];
+
         try {
-            Mail::to($to)->sendNow(new QuoteRequestMail($request->validated()));
+            Mail::to($to)->sendNow(new QuoteRequestMail($payload));
         } catch (\Throwable $exception) {
             report($exception);
             abort(500);
