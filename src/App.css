@@ -261,7 +261,7 @@
 }
 
 .hero-card {
-  background: linear-gradient(160deg, #1a8a80, #0f5c56);
+  background: var(--teal-fill);
   color: #e8f4f1;
   border-radius: 22px;
   padding: 32px;
@@ -277,7 +277,7 @@
 .hero-card h2 {
   font-family: var(--serif);
   font-size: 1.8rem;
-  margin: 8px 0 18px;
+  margin: 0 0 18px;
   color: #fff;
 }
 
@@ -343,7 +343,7 @@
   font-family: var(--serif);
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   letter-spacing: -0.03em;
-  margin: 8px 0 12px;
+  margin: 0 0 12px;
 }
 
 .cards {
@@ -563,6 +563,10 @@
 .reason-card {
   padding: 28px 26px 32px;
   min-height: 100%;
+}
+
+.reason-card h3 {
+  margin-top: 0;
 }
 
 .reason-card p {
@@ -860,6 +864,13 @@
 
 .form-panel[hidden] {
   display: none;
+}
+
+.form-step {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .form-progress h3 {
