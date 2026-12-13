@@ -20,7 +20,6 @@ export function PlanSummary({ values, quote, step, sent }: PlanSummaryProps) {
 
   return (
     <aside className="quote-block plan-summary">
-      <p className="eyebrow gold">{sent ? 'Request sent' : 'Your plan'}</p>
       <h2>{sent ? 'Estimate on its way' : 'Live estimate'}</h2>
       <p>
         {sent

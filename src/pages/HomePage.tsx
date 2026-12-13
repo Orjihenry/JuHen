@@ -9,7 +9,6 @@ export function HomePage() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <p className="eyebrow">Mount Pearl · Paradise · St. John’s</p>
             <h1>House, office, and Airbnb cleaning.</h1>
             <p className="lede">
               JuHen is a locally owned crew for houses, condos, apartments, and
@@ -26,8 +25,7 @@ export function HomePage() {
             </div>
           </div>
           <aside className="hero-card">
-            <p className="eyebrow gold">On a standard visit</p>
-            <h2>What we actually clean</h2>
+            <h2>What we clean on a standard visit</h2>
             <ul className="checklist">
               <li>
                 <span className="check">✓</span>
@@ -61,7 +59,6 @@ export function HomePage() {
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <p className="eyebrow">Services</p>
             <h2>Homes, offices, and Airbnbs.</h2>
             <p className="lede">
               We work out what fits your home and how you live. The point is
@@ -100,7 +97,6 @@ export function HomePage() {
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <p className="eyebrow">How we work</p>
             <h2>You’ll know who’s coming, and what it costs.</h2>
             <p className="lede">
               We’re a small team. Most visits, it’s the same people. If
@@ -111,9 +107,6 @@ export function HomePage() {
           <div className="cards">
             {reasons.map((reason) => (
               <article className="card reason-card" key={reason.title}>
-                <div className="icon" aria-hidden="true">
-                  {reason.icon}
-                </div>
                 <h3>{reason.title}</h3>
                 <p>{reason.copy}</p>
               </article>
@@ -126,7 +119,6 @@ export function HomePage() {
       <section className="section review-section">
         <div className="wrap">
           <div className="section-head">
-            <p className="eyebrow">Reviews</p>
             <h2>What people say after we leave.</h2>
             <p className="lede">
               Homes, offices, and turnovers in St. John’s, Mount Pearl,

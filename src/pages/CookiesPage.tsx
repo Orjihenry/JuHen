@@ -7,7 +7,6 @@ export function CookiesPage() {
     <main>
       <section className="page-hero">
         <div className="wrap">
-          <p className="eyebrow">Legal</p>
           <h1>Cookie Policy</h1>
           <p className="lede">
             This Cookie Policy explains how JuHen Cleaning Services uses

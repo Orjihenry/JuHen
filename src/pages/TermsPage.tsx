@@ -7,7 +7,6 @@ export function TermsPage() {
     <main>
       <section className="page-hero">
         <div className="wrap">
-          <p className="eyebrow">Legal</p>
           <h1>Terms of Use</h1>
           <p className="lede">
             Please read these terms before using this website. By accessing

@@ -22,7 +22,6 @@ export function AboutPage() {
     <main>
       <section className="page-hero">
         <div className="wrap">
-          <p className="eyebrow">About</p>
           <h1>Homes and offices that feel looked after.</h1>
           <p className="lede">
             JuHen started because busy households and businesses don’t need a franchise script.
@@ -36,7 +35,6 @@ export function AboutPage() {
       <section className="section">
         <div className="wrap about">
           <div className="about-copy">
-            <p className="eyebrow">Our story</p>
             <h2>
               Built around how families actually live.
               <br />
@@ -85,7 +83,6 @@ export function AboutPage() {
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <p className="eyebrow">How we work</p>
             <h2>What you can count on.</h2>
           </div>
           <div className="cards three">

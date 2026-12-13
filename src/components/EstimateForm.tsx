@@ -290,7 +290,6 @@ export function EstimateForm() {
       <form className="form" onSubmit={onSubmit} noValidate>
         {sent ? (
           <div className="form-progress">
-            <p className="eyebrow">Request sent</p>
             <h3>Thanks — we’ll be in touch</h3>
             <p className="muted">
               We received your estimate request and will follow up shortly.
@@ -298,7 +297,7 @@ export function EstimateForm() {
           </div>
         ) : (
           <div className="form-progress">
-            <p className="eyebrow">
+            <p className="form-step">
               Step {step + 1} of {STEPS.length}
             </p>
             <h3>{current.heading}</h3>

@@ -7,7 +7,6 @@ export function PrivacyPage() {
     <main>
       <section className="page-hero">
         <div className="wrap">
-          <p className="eyebrow">Legal</p>
           <h1>Privacy Policy</h1>
           <p className="lede">
             JuHen Cleaning Services is committed to protecting the privacy of

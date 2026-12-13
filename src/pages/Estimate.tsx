@@ -7,7 +7,6 @@ export function Estimate() {
     <main>
       <section className="page-hero">
         <div className="wrap">
-          <p className="eyebrow">Estimate</p>
           <h1>Get a free estimate</h1>
           <p className="lede">
             Tell us about the job, pick a time, and leave your contact

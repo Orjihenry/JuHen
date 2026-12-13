@@ -7,7 +7,6 @@ export function ContactPage() {
     <main>
       <section className="page-hero">
         <div className="wrap">
-          <p className="eyebrow">Contact</p>
           <h1>Tell us what you need.</h1>
           <p className="lede">
             We clean in St. John’s, Mount Pearl, Paradise, CBS, Torbay, and
@@ -21,7 +20,6 @@ export function ContactPage() {
         <div className="wrap">
           <div className="booking">
             <div className="quote-block">
-              <p className="eyebrow gold">Free estimate</p>
               <h2>Reach JuHen</h2>
               <p>
                 {/* Restore when a business line is in place.

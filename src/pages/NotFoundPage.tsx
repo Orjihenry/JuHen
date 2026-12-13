@@ -12,7 +12,6 @@ export function NotFoundPage() {
     <main>
       <section className="page-hero">
         <div className="wrap">
-          <p className="eyebrow">404</p>
           <h1>That page isn’t here.</h1>
           <p className="lede">
             The link may be old, or the address was typed wrong. Try the

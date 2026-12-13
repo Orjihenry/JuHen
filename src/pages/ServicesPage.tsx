@@ -8,7 +8,6 @@ export function ServicesPage() {
     <main>
       <section className="page-hero">
         <div className="wrap">
-          <p className="eyebrow">Services</p>
           <h1>Cleaning for homes, offices, and Airbnbs.</h1>
           <p className="lede">
             We work in St. John’s, Mount Pearl, Paradise, CBS, Torbay, and
@@ -48,8 +47,8 @@ export function ServicesPage() {
               which visit fits and send a clear estimate.
             </p>
           </div>
-          <Link className="btn btn-primary" to="/estimate">
-            Request a quote
+          <Link className="btn btn-primary" to="/contact">
+            Send us a message
           </Link>
         </div>
       </section>

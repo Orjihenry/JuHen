@@ -331,17 +331,14 @@ export const reviews = [
 
 export const reasons = [
   {
-    icon: '◎',
     title: 'Same people',
     copy: 'We try to send the same cleaners to your place. If someone new is coming, you hear it from us before they knock.',
   },
   {
-    icon: '☰',
     title: 'A written list',
     copy: 'Kitchen, baths, floors, dusting. Same order each visit. You can add or skip rooms when you book.',
   },
   {
-    icon: '✓',
     title: 'The quote holds',
     copy: 'Add-ons are priced before we start. We don’t tack on extras after we leave.',
   },

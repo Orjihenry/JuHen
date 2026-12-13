@@ -55,7 +55,6 @@ export function FaqPage() {
     <main>
       <section className="page-hero">
         <div className="wrap">
-          <p className="eyebrow">FAQ</p>
           <h1>Short answers, less hunting.</h1>
           <p className="lede">
             You don't need to be home. The quote is confirmed before we start.
