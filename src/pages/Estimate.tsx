@@ -1,11 +1,8 @@
 import { EstimateForm } from '../components/EstimateForm'
-import { usePageTitle } from '../usePageTitle'
+import { useRouteMeta } from '../usePageTitle'
 
 export function Estimate() {
-  usePageTitle(
-    'Estimate | JuHen Cleaning Services',
-    'Get a free cleaning estimate for St. John’s, Mount Pearl, Paradise, CBS, Torbay, and nearby. Pick a preferred date, including weekends.',
-  )
+  useRouteMeta('/estimate')
   return (
     <main>
       <section className="page-hero">

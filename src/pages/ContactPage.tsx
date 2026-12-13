@@ -1,11 +1,8 @@
 import { ContactForm } from '../components/ContactForm'
-import { usePageTitle } from '../usePageTitle'
+import { useRouteMeta } from '../usePageTitle'
 
 export function ContactPage() {
-  usePageTitle(
-    'Contact | JuHen Cleaning Services',
-    'Email JuHen Cleaning Services. We serve St. John’s, Mount Pearl, Paradise, CBS, Torbay, and nearby, and usually reply within one business day.',
-  )
+  useRouteMeta('/contact')
   return (
     <main>
       <section className="page-hero">

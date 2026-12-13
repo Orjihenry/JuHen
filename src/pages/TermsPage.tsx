@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import { usePageTitle } from '../usePageTitle'
+import { useRouteMeta } from '../usePageTitle'
 
 export function TermsPage() {
-  usePageTitle('Terms of Use | JuHen Cleaning Services')
+  useRouteMeta('/terms')
   return (
     <main>
       <section className="page-hero">

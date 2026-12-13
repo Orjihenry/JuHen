@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { AboutPage } from './pages/AboutPage'
@@ -10,22 +11,29 @@ import { PrivacyPage } from './pages/PrivacyPage'
 import { ServicesPage } from './pages/ServicesPage'
 import { TermsPage } from './pages/TermsPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { pagePaths, type PagePath } from './pagePaths'
 import './App.css'
+
+const pages: Record<PagePath, ReactElement> = {
+  '/': <HomePage />,
+  '/about': <AboutPage />,
+  '/services': <ServicesPage />,
+  '/contact': <ContactPage />,
+  '/faq': <FaqPage />,
+  '/privacy': <PrivacyPage />,
+  '/cookies': <CookiesPage />,
+  '/terms': <TermsPage />,
+  '/estimate': <Estimate />,
+}
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/faq" element={<FaqPage />} />
-          <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="/cookies" element={<CookiesPage />} />
-          <Route path="/terms" element={<TermsPage />} />
-          <Route path="/estimate" element={<Estimate />} />
+          {pagePaths.map((path) => (
+            <Route key={path} path={path} element={pages[path]} />
+          ))}
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

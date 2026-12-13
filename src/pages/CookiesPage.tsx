@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import { usePageTitle } from '../usePageTitle'
+import { useRouteMeta } from '../usePageTitle'
 
 export function CookiesPage() {
-  usePageTitle('Cookie Policy | JuHen Cleaning Services')
+  useRouteMeta('/cookies')
   return (
     <main>
       <section className="page-hero">

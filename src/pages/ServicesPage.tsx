@@ -1,12 +1,9 @@
 import { Link } from 'react-router-dom'
 import { services } from '../data'
-import { usePageTitle } from '../usePageTitle'
+import { useRouteMeta } from '../usePageTitle'
 
 export function ServicesPage() {
-  usePageTitle(
-    'Services | JuHen Cleaning Services',
-    'Residential, office, Airbnb, and move-in/out cleaning in St. John’s, Mount Pearl, Paradise, CBS, Torbay, and nearby. See what’s included.',
-  )
+  useRouteMeta('/services')
   return (
     <main>
       <section className="page-hero">

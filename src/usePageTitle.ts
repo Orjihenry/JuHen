@@ -1,10 +1,13 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import {
+  DEFAULT_DESCRIPTION,
+  SITE_URL,
+  pageMeta,
+  type PagePath,
+} from './pagePaths'
 
-export const SITE_URL = 'https://juhencleaningservices.ca'
-
-export const DEFAULT_DESCRIPTION =
-  'JuHen Cleaning Services — residential, office, and Airbnb cleaning in St. John’s, Mount Pearl, Paradise, and nearby. Book a free estimate.'
+export { DEFAULT_DESCRIPTION, SITE_URL }
 
 const OG_IMAGE = `${SITE_URL}/hero-home.webp`
 
@@ -37,6 +40,11 @@ function upsertLink(rel: string, href: string) {
   element.setAttribute('href', href)
 }
 
+export function useRouteMeta(path: PagePath) {
+  const page = pageMeta[path]
+  usePageTitle(page.title, page.description)
+}
+
 export function usePageTitle(
   title: string,
   description = DEFAULT_DESCRIPTION,
@@ -47,12 +55,17 @@ export function usePageTitle(
 
   useEffect(() => {
     const path = pathname === '/' ? '/' : pathname.replace(/\/+$/, '')
-    const canonical = `${SITE_URL}${path}`
+    const canonical = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`
 
     document.title = title
     upsertMeta('name', 'description', description)
     upsertMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow')
-    upsertLink('canonical', canonical)
+
+    if (noindex) {
+      document.head.querySelector('link[rel="canonical"]')?.remove()
+    } else {
+      upsertLink('canonical', canonical)
+    }
     upsertMeta('property', 'og:type', 'website')
     upsertMeta('property', 'og:locale', 'en_CA')
     upsertMeta('property', 'og:site_name', 'JuHen Cleaning Services')

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { usePageTitle } from '../usePageTitle'
+import { useRouteMeta } from '../usePageTitle'
 
 const values = [
   {
@@ -17,10 +17,7 @@ const values = [
 ]
 
 export function AboutPage() {
-  usePageTitle(
-    'About | JuHen Cleaning Services',
-    'JuHen is a locally owned cleaning team serving St. John’s, Mount Pearl, Paradise, CBS, Torbay, and nearby.',
-  )
+  useRouteMeta('/about')
   return (
     <main>
       <section className="page-hero">

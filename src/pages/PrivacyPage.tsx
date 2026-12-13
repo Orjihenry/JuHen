@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import { usePageTitle } from '../usePageTitle'
+import { useRouteMeta } from '../usePageTitle'
 
 export function PrivacyPage() {
-  usePageTitle('Privacy Policy | JuHen Cleaning Services')
+  useRouteMeta('/privacy')
   return (
     <main>
       <section className="page-hero">
