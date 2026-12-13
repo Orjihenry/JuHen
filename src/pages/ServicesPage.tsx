@@ -41,14 +41,14 @@ export function ServicesPage() {
       <section className="section">
         <div className="wrap cta-band">
           <div>
-            <h2>Not sure which visit you need?</h2>
+            <h2>Need help choosing a plan?</h2>
             <p>
               Tell us the size of the space and what you need done. We’ll say
               which visit fits and send a clear estimate.
             </p>
           </div>
           <Link className="btn btn-primary" to="/contact">
-            Send us a message
+            Get in touch
           </Link>
         </div>
       </section>
