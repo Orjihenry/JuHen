@@ -196,7 +196,7 @@ export const propertyConditions = {
     multiplier: 1.5,
   },
   extreme: {
-    label: 'Some shockin’ neglected, b’y',
+    label: 'Very neglected',
     multiplier: null,
   },
 } as const

@@ -51,7 +51,7 @@ final class QuoteEstimator
         'average' => ['label' => 'About average', 'multiplier' => 1.0],
         'moderate' => ['label' => 'A bit messy', 'multiplier' => 1.2],
         'heavy' => ['label' => 'Quite dirty', 'multiplier' => 1.5],
-        'extreme' => ['label' => 'Some shockin’ neglected, b’y', 'multiplier' => null],
+        'extreme' => ['label' => 'Very neglected', 'multiplier' => null],
     ];
 
     /** @var array<string, array{standard: int, deep: int, moveInOut: int}> */
