@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Services\QuoteEstimator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rule;
 
 class StoreQuoteRequest extends FormRequest
@@ -81,7 +82,11 @@ class StoreQuoteRequest extends FormRequest
             'job.addons' => ['nullable', 'array', 'max:20'],
             'job.addons.*' => ['string', Rule::in(QuoteEstimator::addonIds())],
             'job.additionalInfo' => ['nullable', 'string', 'max:2000'],
-            'job.preferredDate' => ['nullable', 'string', 'max:20'],
+            'job.preferredDate' => [
+                'required',
+                'date_format:Y-m-d',
+                'after:'.Carbon::now('America/St_Johns')->toDateString(),
+            ],
             'job.timeWindow' => ['nullable', 'string', Rule::in(['morning', 'afternoon', 'evening', 'flexible'])],
         ];
     }
@@ -92,6 +97,8 @@ class StoreQuoteRequest extends FormRequest
             'contact.phone.regex' => 'Enter a 10-digit phone number, like 709-555-1234.',
             'contact.postalCode.regex' => 'Enter a Canadian postal code, like A1A 1A1.',
             'privacyConsent.accepted' => 'Please agree so we can use your details to reply.',
+            'job.preferredDate.date_format' => 'Choose a preferred date from the calendar.',
+            'job.preferredDate.after' => 'Same-day visits aren’t available. Pick a later date.',
         ];
     }
 }

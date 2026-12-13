@@ -3,11 +3,33 @@
 namespace Tests\Feature;
 
 use App\Mail\QuoteRequestMail;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class QuoteRequestTest extends TestCase
 {
+    private function newfoundlandNow(): Carbon
+    {
+        return Carbon::now('America/St_Johns');
+    }
+
+    private function futureVisitDate(): string
+    {
+        return $this->newfoundlandNow()->addDays(2)->toDateString();
+    }
+
+    private function nextWeekdayAfterToday(int $dayOfWeek): string
+    {
+        $date = $this->newfoundlandNow()->startOfDay()->addDay();
+
+        while ($date->dayOfWeek !== $dayOfWeek) {
+            $date->addDay();
+        }
+
+        return $date->toDateString();
+    }
+
     /**
      * @return array<string, mixed>
      */
@@ -36,7 +58,7 @@ class QuoteRequestTest extends TestCase
                 'pets' => 'no',
                 'addons' => [],
                 'additionalInfo' => '',
-                'preferredDate' => '2026-11-15',
+                'preferredDate' => $this->futureVisitDate(),
                 'timeWindow' => 'morning',
             ],
         ], $overrides);
@@ -175,5 +197,47 @@ class QuoteRequestTest extends TestCase
             ->assertJsonValidationErrors(['privacyConsent']);
 
         Mail::assertNothingSent();
+    }
+
+    public function test_it_rejects_same_day_and_invalid_preferred_dates(): void
+    {
+        Mail::fake();
+
+        $this->postJson('/api/estimates', $this->payload([
+            'job' => [
+                'preferredDate' => $this->newfoundlandNow()->toDateString(),
+            ],
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['job.preferredDate']);
+
+        $this->postJson('/api/estimates', $this->payload([
+            'job' => [
+                'preferredDate' => 'next Saturday',
+            ],
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['job.preferredDate']);
+
+        Mail::assertNothingSent();
+    }
+
+    public function test_it_accepts_saturday_and_sunday_preferred_dates(): void
+    {
+        Mail::fake();
+
+        $this->postJson('/api/estimates', $this->payload([
+            'job' => [
+                'preferredDate' => $this->nextWeekdayAfterToday(Carbon::SATURDAY),
+            ],
+        ]))->assertOk();
+
+        $this->postJson('/api/estimates', $this->payload([
+            'job' => [
+                'preferredDate' => $this->nextWeekdayAfterToday(Carbon::SUNDAY),
+            ],
+        ]))->assertOk();
+
+        Mail::assertSent(QuoteRequestMail::class, 2);
     }
 }

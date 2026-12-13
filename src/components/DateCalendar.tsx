@@ -17,6 +17,16 @@ export function localDateValue(date = new Date()) {
   return `${year}-${month}-${day}`
 }
 
+export function addLocalDays(value: string, days: number) {
+  const [year, month, day] = value.split('-').map(Number)
+  return localDateValue(new Date(year, month - 1, day + days))
+}
+
+/** Visits are booked from tomorrow. Same-day is not offered. Weekends stay open. */
+export function earliestVisitDate(from = new Date()) {
+  return addLocalDays(localDateValue(from), 1)
+}
+
 function monthTitle(year: number, month: number) {
   return new Date(year, month, 1).toLocaleDateString('en-CA', {
     month: 'long',
@@ -53,6 +63,7 @@ export const DateCalendar = forwardRef<DateCalendarHandle, DateCalendarProps>(
     ref,
   ) {
   const rootRef = useRef<HTMLDivElement>(null)
+  const today = localDateValue()
   const selectedMonth = value ? parseMonth(value) : parseMonth(min)
   const [view, setView] = useState(selectedMonth)
   const minMonth = parseMonth(min)
@@ -128,7 +139,7 @@ export const DateCalendar = forwardRef<DateCalendarHandle, DateCalendarProps>(
             <button
               className={[
                 'calendar-day',
-                day === min ? 'is-today' : '',
+                day === today ? 'is-today' : '',
                 day === value ? 'is-selected' : '',
               ]
                 .filter(Boolean)

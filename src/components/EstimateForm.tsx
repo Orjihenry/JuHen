@@ -38,11 +38,13 @@ import {
   showSuccess,
 } from '../alerts'
 import { submitEstimate } from '../submitEstimate'
-import { DateCalendar, localDateValue, type DateCalendarHandle } from './DateCalendar'
+import {
+  DateCalendar,
+  earliestVisitDate,
+  type DateCalendarHandle,
+} from './DateCalendar'
 import { PlanSummary } from './PlanSummary'
 import { STEPS } from './estimateSteps'
-
-const today = localDateValue()
 
 function isVisibleField(
   field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement,
@@ -80,6 +82,7 @@ export function EstimateForm() {
   const current = STEPS[step]
   const quote = quoteEstimate(values)
   const workplace = isWorkplaceService(values.service)
+  const earliestDate = earliestVisitDate()
 
   function clearFieldError(name: string) {
     setFieldErrors((current) => {
@@ -136,6 +139,12 @@ export function EstimateForm() {
     if (step === 1) {
       if (!values.preferredDate) {
         setDateError('Please choose a preferred date.')
+        calendarRef.current?.focus()
+        return false
+      }
+
+      if (values.preferredDate < earliestDate) {
+        setDateError('Same-day visits aren’t available. Pick a later date.')
         calendarRef.current?.focus()
         return false
       }
@@ -513,10 +522,12 @@ export function EstimateForm() {
             <DateCalendar
               ref={calendarRef}
               value={values.preferredDate}
-              min={today}
+              min={earliestDate}
               invalid={Boolean(dateError)}
               labelledBy="preferred-date-label"
-              describedBy={dateError ? 'preferred-date-error' : undefined}
+              describedBy={
+                dateError ? 'preferred-date-error' : 'preferred-date-hint'
+              }
               onChange={(preferredDate) => {
                 setDateError('')
                 setValues((currentValues) => ({
@@ -529,7 +540,11 @@ export function EstimateForm() {
               <p className="form-error" id="preferred-date-error" role="alert">
                 {dateError}
               </p>
-            ) : null}
+            ) : (
+              <p className="form-hint" id="preferred-date-hint">
+                Same-day visits aren’t available. Weekends are fine.
+              </p>
+            )}
           </div>
           <label>
             Time window *

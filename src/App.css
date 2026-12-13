@@ -1019,6 +1019,14 @@
   line-height: 1.4;
 }
 
+.form-hint {
+  display: block;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
