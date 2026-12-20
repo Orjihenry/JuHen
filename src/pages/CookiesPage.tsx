@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { BUSINESS_PHONE, BUSINESS_PHONE_HREF } from '../data'
 import { useRouteMeta } from '../usePageTitle'
 
 export function CookiesPage() {
@@ -144,8 +145,10 @@ export function CookiesPage() {
               Questions about cookies or similar technologies may be sent to{' '}
               <a href="mailto:hello@juhencleaningservices.ca">
                 hello@juhencleaningservices.ca
-              </a>{'.'}
-              {/* Restore when a business line is in place: or <a href="tel:+15551203480">(555) 120-3480</a> */}
+              </a>
+              {' or '}
+              <a href={BUSINESS_PHONE_HREF}>{BUSINESS_PHONE}</a>
+              {'.'}
             </p>
           </div>
         </div>

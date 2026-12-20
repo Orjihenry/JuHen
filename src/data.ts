@@ -1,5 +1,8 @@
 export const SERVICE_RADIUS_KM = 40
 
+export const BUSINESS_PHONE = '+1 (709) 779-0664'
+export const BUSINESS_PHONE_HREF = 'tel:+17097790664'
+
 export const serviceCitySuggestions = [
   'St. John’s',
   'Mount Pearl',

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { BUSINESS_PHONE, BUSINESS_PHONE_HREF } from '../data'
 import { useRouteMeta } from '../usePageTitle'
 
 export function PrivacyPage() {
@@ -71,7 +72,10 @@ export function PrivacyPage() {
                 bathrooms, square footage, pets, add-ons, preferred date, and
                 other notes
               </li>
-              <li>Messages you send through our contact form or by email</li>
+              <li>
+                Messages you send through our contact form, by email, or by
+                phone
+              </li>
               <li>
                 Records of quotes, bookings, and related correspondence
               </li>
@@ -250,8 +254,10 @@ export function PrivacyPage() {
               or a privacy concern may be sent to{' '}
               <a href="mailto:hello@juhencleaningservices.ca">
                 hello@juhencleaningservices.ca
-              </a>{'. We are based in St. John’s, Newfoundland and Labrador.'}
-              {/* Restore when a business line is in place: or <a href="tel:+15551203480">(555) 120-3480</a> */}
+              </a>
+              {' or '}
+              <a href={BUSINESS_PHONE_HREF}>{BUSINESS_PHONE}</a>
+              {'. We are based in St. John’s, Newfoundland and Labrador.'}
             </p>
             <p>
               If we cannot resolve your concern, you may contact the Office of

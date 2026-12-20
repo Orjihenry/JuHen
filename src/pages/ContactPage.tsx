@@ -1,4 +1,5 @@
 import { ContactForm } from '../components/ContactForm'
+import { BUSINESS_PHONE, BUSINESS_PHONE_HREF } from '../data'
 import { useRouteMeta } from '../usePageTitle'
 
 export function ContactPage() {
@@ -22,18 +23,17 @@ export function ContactPage() {
             <div className="quote-block">
               <h2>Reach JuHen</h2>
               <p>
-                {/* Restore when a business line is in place.
                 Call{' '}
-                <a href="tel:+15551203480">(555) 120-3480</a> for same-week
+                <a href={BUSINESS_PHONE_HREF}>{BUSINESS_PHONE}</a> for same-week
                 openings, or send the form and we’ll follow up by phone or
                 email.
-                */}
-                Send the form and we’ll follow up by email.
               </p>
               <p>
                 Mon–Fri 9am–5pm
                 <br />
                 Saturday by appointment
+                <br />
+                <a href={BUSINESS_PHONE_HREF}>{BUSINESS_PHONE}</a>
                 <br />
                 <a href="mailto:hello@juhencleaningservices.ca">
                   hello@juhencleaningservices.ca
