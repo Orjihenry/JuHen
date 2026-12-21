@@ -23,8 +23,9 @@
 
   RewriteRule ^index$ / [R=301,L]
 
-  RewriteCond %{THE_REQUEST} \s/+([A-Za-z0-9-]+(?:/[A-Za-z0-9-]+)*)\.html[\s?] [NC]
+  RewriteCond %{THE_REQUEST} \s/+([A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*)\.html[\s?] [NC]
   RewriteCond %1 !^404$ [NC]
+  RewriteCond %1 !\.\.
   RewriteRule ^ /%1 [R=301,L]
 
   RewriteCond %{REQUEST_FILENAME} !-d
