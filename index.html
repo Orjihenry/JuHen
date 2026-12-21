@@ -65,6 +65,14 @@
           '/estimate': 'Estimate | JuHen Cleaning Services',
         }
         var path = location.pathname.replace(/\/+$/, '') || '/'
+        if (/\.html$/i.test(path) && path.toLowerCase() !== '/404.html') {
+          var clean = path.replace(/\.html$/i, '') || '/'
+          if (clean.toLowerCase() === '/index') {
+            clean = '/'
+          }
+          location.replace(clean + location.search + location.hash)
+          return
+        }
         if (titles[path]) {
           document.title = titles[path]
         } else {
